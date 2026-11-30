@@ -75,16 +75,17 @@ python3 -m http.server 8080
 
 计划绑定的域名是 `aa.aurx.top`，DNS 托管在 Cloudflare。
 
-**当前状态（2026-11-30）**：DNS 已改为 `CNAME` → `jinlong19890616-a11y.github.io`（仅 DNS / 灰云），仓库根目录已创建 `CNAME` 文件并随 Pages 一起发布。GitHub 会自动给新域名签发 HTTPS 证书，签发期间访问可能出现证书告警，属正常现象；`github.io` 地址会 301 到新域名。
+**当前状态（2026-11-30）**：已绑定完成。`https://aa.aurx.top/` 返回 200，HTTPS 证书由 GitHub 自动签发，Enforce HTTPS 已开启；`github.io` 地址仍可访问。
 
 配置记录（供迁移或重建时参考）：
 
 1. Cloudflare → `aurx.top` → DNS：`CNAME` / 名称 `aa` / 目标 `jinlong19890616-a11y.github.io` / 代理状态**仅 DNS（灰云）**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
 2. 等记录生效，确认 `dig +short aa.aurx.top CNAME` 返回 `jinlong19890616-a11y.github.io.`。
-3. 仓库根目录 `CNAME` 文件内容只有一行 `aa.aurx.top`；`deploy.sh` 会把它复制进 `dist/`，Actions 部署时据此设置 custom domain。也可在 Settings → Pages → Custom domain 填，**两种方式二选一**，不要同时设。
-4. 确认 **Enforce HTTPS** 已勾选（当前已开启）。
+3. 仓库根目录 `CNAME` 文件内容只有一行 `aa.aurx.top`；`deploy.sh` 会把它复制进 `dist/`，保证每次 Actions 部署都不会丢掉域名配置。
+4. **还要显式登记一次 custom domain**：Settings → Pages → Custom domain 填 `aa.aurx.top`，或用 API `gh api -X PUT repos/<owner>/<repo>/pages -f cname=aa.aurx.top`。只放 `CNAME` 文件不够，GitHub 不会自动把域名和仓库关联起来。
+5. 登记后**重跑一次工作流**（Actions → Run workflow）刷新 Pages 后端与 CDN 缓存，再确认 Enforce HTTPS 已开启。
 
-> 只改 DNS、不放 `CNAME` 文件时，访问新域名会看到 GitHub 的 `Site not found / There isn't a GitHub Pages site here` 404 页面，HTTPS 也会报证书名称不匹配——因为 GitHub 还不知道这个域名对应哪个站点。
+> 排查提示：只改 DNS、没登记 custom domain 时，访问新域名会看到 GitHub 的 `Site not found / There isn't a GitHub Pages site here` 404 页面，HTTPS 还会报证书名称不匹配。证书签发后如果仍是 404，多半是 CDN 缓存了旧页面，重跑一次部署或加随机查询参数即可绕过。
 
 根域名（不带子域）要用 `A` 记录指向 GitHub Pages 的四个 IP，不能用 CNAME。
 
