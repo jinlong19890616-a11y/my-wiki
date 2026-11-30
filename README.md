@@ -1,6 +1,6 @@
 # 臻影 · 帮助中心
 
-纯静态、零依赖的影音服务文档站：三栏布局、站内搜索、深浅主题、hash 路由，不需要构建工具、数据库或 CDN，托管在 GitHub Pages。
+纯静态、零依赖的影音服务文档站：纸感编辑式单栏排版、全站目录面板、站内搜索、深浅主题、hash 路由，不需要构建工具、数据库或 CDN，托管在 GitHub Pages。
 
 - 正式地址：<https://aa.aurx.top/>
 - 备用地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
@@ -15,11 +15,11 @@
 
 ```
 my-wiki/
-├── index.html                    页面骨架（顶栏、侧栏、正文容器）
+├── index.html                    页面骨架（顶栏、目录面板、正文容器、页脚）
 ├── assets/
 │   ├── content.js                ★ 站点信息 + 目录 + 全部正文
-│   ├── app.js                    路由、目录、搜索、主题
-│   ├── style.css                 金色主题与布局
+│   ├── app.js                    路由、目录面板、首页索引、章节条、搜索、主题
+│   ├── style.css                 纸感编辑式主题与布局（浅/深两套变量）
 │   ├── logo.jpg                  完整 logo（首页，512×512）
 │   ├── mark.jpg                  裁掉文字的圆形标志（顶栏，256×256）
 │   └── favicon.png               浏览器图标（64×64）
@@ -30,14 +30,26 @@ my-wiki/
 └── README.md
 ```
 
+## 设计风格
+
+当前是**纸感编辑式（Editorial）**，刻意区别于常见的「暗色三栏文档站」：
+
+- 暖白纸色底、松绿主色，金色只用于装饰线；大号中文衬线标题（Songti SC / 宋体系），正文用无衬线。
+- **单栏布局，没有左右常驻侧栏**：首页 = 封面（大标题 + 完整 logo）+「按主题浏览」四组索引；内页 = 面包屑 + 大标题 +「本页章节」横排胶囊 + 宽阅读区。
+- 全站目录收进顶栏「目录」按钮，点击展开四列分组面板；移动端复用同一个面板。
+- 细线分隔、几乎不用圆角和阴影：提示块是左侧色条，链接列表是细线行，表格是编辑式横线。
+- 默认浅色，右上角可切深色；选择记在 `localStorage`（键 `zhenying-wiki-theme`）。移动端顶栏保留目录与主题图标。
+
+想换风格时，改 `assets/style.css` 开头 `:root`（默认浅色）与 `[data-theme="dark"]` 两组变量就能整站换色；若要改布局骨架，需同时改 `index.html` 结构和 `assets/app.js` 的 `render()`。
+
 ## 改内容
 
 日常只改 `assets/content.js`，里面是 `window.WIKI` 一个对象：
 
 | 字段 | 作用 |
 | --- | --- |
-| `site` | 站点名、副标题、版本、首页 id、顶栏按钮、页脚/侧栏外链 |
-| `nav` | 左侧目录，按 `group` 分组，每项是 `{ id, title }` |
+| `site` | 站点名、副标题、版本、首页 id、顶栏按钮、页脚/目录面板外链 |
+| `nav` | 全站目录面板与首页分组索引，按 `group` 分组，每项是 `{ id, title }` |
 | `pages` | 正文，key 必须和 `nav` 里的 `id` 一致，值是 `{ title, desc, body }` |
 
 正文 `body` 直接写 HTML 片段，可用 `callout-note` / `callout-tip` / `callout-warn`、`steps`、`cards`、`copyline`、表格等现成 class。
@@ -50,12 +62,12 @@ my-wiki/
 
 改完先跑 `node --check assets/content.js` 查语法。
 
-> **改控制中心 / 群链接 / 机器人时要注意**：`site` 对象只管顶栏按钮、侧栏底部和页脚；正文里还有多处硬编码的链接文字（注册、登录、FAQ、求片流程等）。换地址时用编辑器全局搜索 `manage.kingemby.com`、`t.me/kingemby`、`Es0007_bot`，一起替换。
+> **改控制中心 / 群链接 / 机器人时要注意**：`site` 对象只管顶栏按钮、目录面板底部和页脚；正文里还有多处硬编码的链接文字（注册、登录、FAQ、求片流程等）。换地址时用编辑器全局搜索 `manage.kingemby.com`、`t.me/kingemby`、`Es0007_bot`，一起替换。
 
 其他文件按需改动：
 
 - `index.html`：`<title>`、`<meta name="description">`、`og:*`、favicon 引用（浏览器标签标题由 `content.js` 自动生成）。
-- `assets/style.css`：配色变量集中在开头 `:root` 和 `[data-theme="light"]` 两段，当前为配合金色 logo 的金色系。
+- `assets/style.css`：配色变量集中在开头 `:root`（默认暖白纸色）和 `[data-theme="dark"]` 两段，主色松绿、金色仅作点缀。
 - `deploy.sh`：往 `assets/` 加新图片时，要把它加进那行 `cp`，否则上线后 404。
 - `assets/logo.jpg` / `mark.jpg` / `favicon.png`：替换品牌图时保持这三个文件名即可，无需改代码。
 
@@ -120,6 +132,6 @@ DNS 托管在 Cloudflare。**当前状态（2026-11-30）**：已绑定完成，
 
 ## 来源与许可
 
-模板代码与样式源自 [weitie79-wq/montahd-wiki](https://github.com/weitie79-wq/montahd-wiki)，以 MIT 协议发布，`LICENSE` 保留了原版权声明（MIT 要求）。
+模板代码与样式源自 [weitie79-wq/montahd-wiki](https://github.com/weitie79-wq/montahd-wiki)，以 MIT 协议发布，`LICENSE` 保留了原版权声明（MIT 要求）。**当前样式与页面渲染逻辑已整体重写为纸感编辑式单栏设计**，与参考站的暗色三栏布局明显区分，仅保留数据驱动、hash 路由、搜索等实现思路。
 
 文档内容参照 [wiki.montahd.com](https://wiki.montahd.com) 的信息架构改写：品牌、标识、控制中心、群组、机器人与联系方式均已替换为臻影自己的信息；原站的使用规范与账号规则类内容已重写为通用表述，**未照搬原站名称、标识、站点规则与专属业务条款**。品牌 logo 图由站点所有者提供。
