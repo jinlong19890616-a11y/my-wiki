@@ -4,7 +4,7 @@
 
 - 仓库：<https://github.com/jinlong19890616-a11y/my-wiki>
 - 默认地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
-- 自定义域名：`aa.aurx.top`（DNS 待配置，步骤见下文）
+- 自定义域名：<https://aa.aurx.top/>（已绑定，HTTPS 证书由 GitHub 自动签发）
 
 ```
 my-wiki/
@@ -75,14 +75,16 @@ python3 -m http.server 8080
 
 计划绑定的域名是 `aa.aurx.top`，DNS 托管在 Cloudflare。
 
-**当前状态（2026-11-30）**：该域名没有 CNAME 记录，只有 A 记录指向 Cloudflare（`104.21.88.3` / `172.67.149.195`），直接访问返回 521。因此仓库里**尚未创建 `CNAME` 文件**，Pages 的 custom domain 也为空，站点继续通过 `github.io` 地址正常访问。
+**当前状态（2026-11-30）**：DNS 已改为 `CNAME` → `jinlong19890616-a11y.github.io`（仅 DNS / 灰云），仓库根目录已创建 `CNAME` 文件并随 Pages 一起发布。GitHub 会自动给新域名签发 HTTPS 证书，签发期间访问可能出现证书告警，属正常现象；`github.io` 地址会 301 到新域名。
 
-顺序不能反——**先 DNS，再 CNAME**，否则 `github.io` 地址会 301 到一个打不开的域名：
+配置记录（供迁移或重建时参考）：
 
-1. 登录 Cloudflare → `aurx.top` → DNS → 记录：删除（或改掉）`aa` 现有的 `A` 记录，新建一条 `CNAME`：名称 `aa`，目标 `jinlong19890616-a11y.github.io`，代理状态设为**仅 DNS / 灰云**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
+1. Cloudflare → `aurx.top` → DNS：`CNAME` / 名称 `aa` / 目标 `jinlong19890616-a11y.github.io` / 代理状态**仅 DNS（灰云）**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
 2. 等记录生效，确认 `dig +short aa.aurx.top CNAME` 返回 `jinlong19890616-a11y.github.io.`。
-3. 在仓库根目录创建 `CNAME` 文件，内容只有一行 `aa.aurx.top`，推送到 `main`；或者在 Settings → Pages → Custom domain 填 `aa.aurx.top`。**两种方式二选一**，不要同时设。
-4. 等 DNS check 通过后确认 **Enforce HTTPS** 已勾选；GitHub 会给新域名自动签发证书，签发期间可能短暂不可访问。
+3. 仓库根目录 `CNAME` 文件内容只有一行 `aa.aurx.top`；`deploy.sh` 会把它复制进 `dist/`，Actions 部署时据此设置 custom domain。也可在 Settings → Pages → Custom domain 填，**两种方式二选一**，不要同时设。
+4. 确认 **Enforce HTTPS** 已勾选（当前已开启）。
+
+> 只改 DNS、不放 `CNAME` 文件时，访问新域名会看到 GitHub 的 `Site not found / There isn't a GitHub Pages site here` 404 页面，HTTPS 也会报证书名称不匹配——因为 GitHub 还不知道这个域名对应哪个站点。
 
 根域名（不带子域）要用 `A` 记录指向 GitHub Pages 的四个 IP，不能用 CNAME。
 
