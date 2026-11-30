@@ -4,7 +4,7 @@
 
 - 仓库：<https://github.com/jinlong19890616-a11y/my-wiki>
 - 默认地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
-- 自定义域名：待绑定（步骤见下文）
+- 自定义域名：`aa.aurx.top`（DNS 待配置，步骤见下文）
 
 ```
 my-wiki/
@@ -71,14 +71,18 @@ python3 -m http.server 8080
 
 `deploy.sh` 会自动把产物里 `?v=` 换成构建时间（绕开浏览器缓存），并生成 `404.html`，所以源码里的版本号不用手动改。仓库需要是 public。
 
-## 绑定自定义域名
+## 绑定自定义域名：aa.aurx.top
 
-顺序不能反——**先 DNS，再 CNAME**，否则 `github.io` 地址会 301 到一个还没解析的域名：
+计划绑定的域名是 `aa.aurx.top`，DNS 托管在 Cloudflare。
 
-1. 在 DNS 服务商添加 `CNAME`：名称填子域名（例如 `wiki`），目标填 `jinlong19890616-a11y.github.io`。用 Cloudflare 时先设为「仅 DNS / 灰云」，不要开代理。
-2. 等记录生效（`dig wiki.你的域名.com` 能查到 CNAME）。
-3. 在仓库根目录创建 `CNAME` 文件，内容只有一行域名（例如 `wiki.example.com`），推送到 `main`；或者在 Settings → Pages → Custom domain 填同一域名。**两种方式二选一**，不要同时设。
-4. 等 DNS check 通过后勾选 **Enforce HTTPS**，证书由 GitHub 自动签发续期。
+**当前状态（2026-11-30）**：该域名没有 CNAME 记录，只有 A 记录指向 Cloudflare（`104.21.88.3` / `172.67.149.195`），直接访问返回 521。因此仓库里**尚未创建 `CNAME` 文件**，Pages 的 custom domain 也为空，站点继续通过 `github.io` 地址正常访问。
+
+顺序不能反——**先 DNS，再 CNAME**，否则 `github.io` 地址会 301 到一个打不开的域名：
+
+1. 登录 Cloudflare → `aurx.top` → DNS → 记录：删除（或改掉）`aa` 现有的 `A` 记录，新建一条 `CNAME`：名称 `aa`，目标 `jinlong19890616-a11y.github.io`，代理状态设为**仅 DNS / 灰云**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
+2. 等记录生效，确认 `dig +short aa.aurx.top CNAME` 返回 `jinlong19890616-a11y.github.io.`。
+3. 在仓库根目录创建 `CNAME` 文件，内容只有一行 `aa.aurx.top`，推送到 `main`；或者在 Settings → Pages → Custom domain 填 `aa.aurx.top`。**两种方式二选一**，不要同时设。
+4. 等 DNS check 通过后确认 **Enforce HTTPS** 已勾选；GitHub 会给新域名自动签发证书，签发期间可能短暂不可访问。
 
 根域名（不带子域）要用 `A` 记录指向 GitHub Pages 的四个 IP，不能用 CNAME。
 
