@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# 单页文档站（hash 路由），无需 sitemap
