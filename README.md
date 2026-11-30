@@ -1,22 +1,32 @@
-# 我的知识库 · 文档站
+# 臻影 · 帮助中心
 
-一份纯静态、零依赖的文档站骨架：三栏布局、站内搜索、深浅主题、hash 路由，不需要构建工具、数据库或 CDN，直接托管到 GitHub Pages。
+纯静态、零依赖的影音服务文档站：三栏布局、站内搜索、深浅主题、hash 路由，不需要构建工具、数据库或 CDN，托管在 GitHub Pages。
 
+- 正式地址：<https://aa.aurx.top/>
+- 备用地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
 - 仓库：<https://github.com/jinlong19890616-a11y/my-wiki>
-- 默认地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
-- 自定义域名：<https://aa.aurx.top/>（已绑定，HTTPS 证书由 GitHub 自动签发）
+
+| 站点信息 | 值 |
+| --- | --- |
+| 品牌 | 臻影 / ULTRA HD MOVIE SERVER |
+| 控制中心 | <https://manage.kingemby.com> |
+| Telegram 交流群 | <https://t.me/kingemby> |
+| 求片机器人 | [@Es0007_bot](https://t.me/Es0007_bot) |
 
 ```
 my-wiki/
 ├── index.html                    页面骨架（顶栏、侧栏、正文容器）
 ├── assets/
-│   ├── content.js                ★ 唯一需要改的文件：站点信息 + 目录 + 全部正文
+│   ├── content.js                ★ 站点信息 + 目录 + 全部正文
 │   ├── app.js                    路由、目录、搜索、主题
-│   └── style.css                 设计令牌与布局
+│   ├── style.css                 金色主题与布局
+│   ├── logo.jpg                  完整 logo（首页，512×512）
+│   ├── mark.jpg                  裁掉文字的圆形标志（顶栏，256×256）
+│   └── favicon.png               浏览器图标（64×64）
 ├── .github/workflows/pages.yml   GitHub Pages 自动部署
 ├── deploy.sh                     构建 dist/（工作流会调用）
+├── CNAME                         自定义域名 aa.aurx.top
 ├── robots.txt
-├── CNAME                         （可选）绑定自定义域名时才创建
 └── README.md
 ```
 
@@ -26,11 +36,11 @@ my-wiki/
 
 | 字段 | 作用 |
 | --- | --- |
-| `site` | 站点名、副标题、版本号、首页 id、顶栏按钮、页脚/侧栏外链 |
+| `site` | 站点名、副标题、版本、首页 id、顶栏按钮、页脚/侧栏外链 |
 | `nav` | 左侧目录，按 `group` 分组，每项是 `{ id, title }` |
 | `pages` | 正文，key 必须和 `nav` 里的 `id` 一致，值是 `{ title, desc, body }` |
 
-`body` 里直接写 HTML 片段。可用的排版组件（`callout`、`steps`、`cards`、表格、`copyline` 等）在站内「排版组件速查」一页有示例。
+正文 `body` 直接写 HTML 片段，可用 `callout-note` / `callout-tip` / `callout-warn`、`steps`、`cards`、`copyline`、表格等现成 class。
 
 三个注意点：
 
@@ -38,13 +48,16 @@ my-wiki/
 2. 正文里的 `${` 会被当成插值，需要写 `\${` 或避开。
 3. 站内链接写 `#/页面id`；外链加 `target="_blank" rel="noopener"`。
 
-改完可以用 `node --check assets/content.js` 先查语法。
+改完先跑 `node --check assets/content.js` 查语法。
 
-如果还要改这些，才需要动别的文件：
+> **改控制中心 / 群链接 / 机器人时要注意**：`site` 对象只管顶栏按钮、侧栏底部和页脚；正文里还有多处硬编码的链接文字（注册、登录、FAQ、求片流程等）。换地址时用编辑器全局搜索 `manage.kingemby.com`、`t.me/kingemby`、`Es0007_bot`，一起替换。
 
-- `index.html`：`<title>`、`<meta name="description">`、`og:*` 标签、favicon（浏览器标签标题由 `content.js` 自动生成，但分享卡片信息是静态的）。
-- `assets/style.css`：配色变量集中在开头 `:root` 和 `[data-theme="light"]` 两段。
-- `deploy.sh`：往 `assets/` 加了图片等新资源时，要在这里补一行 `cp`。
+其他文件按需改动：
+
+- `index.html`：`<title>`、`<meta name="description">`、`og:*`、favicon 引用（浏览器标签标题由 `content.js` 自动生成）。
+- `assets/style.css`：配色变量集中在开头 `:root` 和 `[data-theme="light"]` 两段，当前为配合金色 logo 的金色系。
+- `deploy.sh`：往 `assets/` 加新图片时，要把它加进那行 `cp`，否则上线后 404。
+- `assets/logo.jpg` / `mark.jpg` / `favicon.png`：替换品牌图时保持这三个文件名即可，无需改代码。
 
 ## 本地预览
 
@@ -54,28 +67,26 @@ python3 -m http.server 8080
 # 打开 http://127.0.0.1:8080
 ```
 
-也可以用 `./deploy.sh` 只构建出 `dist/`（不发布任何东西），检查产物内容。`dist/` 已在 `.gitignore` 中，不要提交。
+也可以 `./deploy.sh` 只构建 `dist/`（不发布），检查产物里是否包含图片与 `CNAME`。`dist/` 已在 `.gitignore` 中，不要提交。
 
 ## 部署到 GitHub Pages
 
-1. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**（不是「Deploy from a branch」）。
+1. 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
 2. 推送到 `main`：
 
    ```sh
    git add .
-   git commit -m "更新文档"
+   git commit -m "更新帮助中心"
    git push
    ```
 
-3. `.github/workflows/pages.yml` 会执行 `./deploy.sh` 生成 `dist/`，再用 `actions/deploy-pages` 发布。约一分钟后生效，可在 Actions 页看日志。
+3. `.github/workflows/pages.yml` 会执行 `./deploy.sh` 生成 `dist/`，再用 `actions/deploy-pages` 发布，约一分钟后生效。
 
-`deploy.sh` 会自动把产物里 `?v=` 换成构建时间（绕开浏览器缓存），并生成 `404.html`，所以源码里的版本号不用手动改。仓库需要是 public。
+`deploy.sh` 会自动把产物里 `?v=` 换成构建时间（绕开浏览器缓存），生成 `404.html`，并把 `CNAME` 复制进产物。仓库需为 public。
 
 ## 绑定自定义域名：aa.aurx.top
 
-计划绑定的域名是 `aa.aurx.top`，DNS 托管在 Cloudflare。
-
-**当前状态（2026-11-30）**：已绑定完成。`https://aa.aurx.top/` 返回 200，HTTPS 证书由 GitHub 自动签发，Enforce HTTPS 已开启；`github.io` 地址仍可访问。
+DNS 托管在 Cloudflare。**当前状态（2026-11-30）**：已绑定完成，`https://aa.aurx.top/` 返回 200，HTTPS 证书由 GitHub 自动签发，Enforce HTTPS 已开启；`github.io` 地址仍可访问。
 
 配置记录（供迁移或重建时参考）：
 
@@ -91,8 +102,24 @@ python3 -m http.server 8080
 
 ## 目录里现在放的是什么
 
-`assets/content.js` 里的 7 个页面是「使用说明书」骨架：欢迎、三步写好内容、目录与页面结构、排版组件速查、HTML 与转义注意、发布与更新、常见问题。正式使用时可以整组删掉，只留 `intro` 作为首页，再按自己的主题重建 `nav` 和 `pages`。
+`assets/content.js` 共 15 个页面，分四组：
+
+| 分组 | 页面 |
+| --- | --- |
+| 开始使用 | 认识臻影、注册账号、登录与找回密码、第一次播放 |
+| 客户端 | 客户端怎么选、添加服务器、播放与画质 |
+| 使用技巧 | 求片机器人、字幕、网络与卡顿、多设备与播放记录 |
+| 账号与支持 | 账号安全、使用规范、常见问题、联系与反馈 |
+
+## 内容维护提醒
+
+- 注册码 / 邀请制、邮箱注册关闭、客户端白名单、并发设备数、续费方式等描述沿用参考文案的通用写法，站内统一补了「以群公告为准」。**若实际流程或规则不同，请按真实情况修改**，避免文档误导用户。
+- 播放地址、服务器地址不写死在文档里，统一写「以控制中心显示为准」。
+- 邮箱未配置，联系页的账号申诉走 Telegram 群内私信管理；如以后有邮箱，在 `content.js` 的「联系与反馈」页补一行即可。
+- 客户端名单（SenPlayer / Infuse / VidHub / Fileball / Yamby / Emby 官方）与服务端白名单保持一致。
 
 ## 来源与许可
 
-模板代码与样式源自 [weitie79-wq/montahd-wiki](https://github.com/weitie79-wq/montahd-wiki)，以 MIT 协议发布，`LICENSE` 保留了原版权声明（MIT 要求）。原项目的名称、标识、站点内容与业务文案**不在授权范围内，本仓库未使用**；品牌、配色、链接和全部示例内容均已替换为通用占位内容。
+模板代码与样式源自 [weitie79-wq/montahd-wiki](https://github.com/weitie79-wq/montahd-wiki)，以 MIT 协议发布，`LICENSE` 保留了原版权声明（MIT 要求）。
+
+文档内容参照 [wiki.montahd.com](https://wiki.montahd.com) 的信息架构改写：品牌、标识、控制中心、群组、机器人与联系方式均已替换为臻影自己的信息；原站的使用规范与账号规则类内容已重写为通用表述，**未照搬原站名称、标识、站点规则与专属业务条款**。品牌 logo 图由站点所有者提供。

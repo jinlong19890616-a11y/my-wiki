@@ -62,7 +62,7 @@
 
   /* ── 主题 ─────────────────────────────────────────── */
   var root = document.documentElement;
-  var storageKey = "my-wiki-theme";
+  var storageKey = "zhenying-wiki-theme";
 
   function applyTheme(t) {
     if (t === "light" || t === "dark") {

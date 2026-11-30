@@ -15,8 +15,8 @@ cp index.html robots.txt dist/
 WIKI_VER="$VER" perl -pi -e 's/[?]v=[0-9A-Za-z._-]*/"?v=" . $ENV{WIKI_VER}/ge' dist/index.html
 cp dist/index.html dist/404.html
 
-cp assets/style.css assets/app.js assets/content.js dist/assets/
-# 新增的静态资源在这里一并复制，例如：cp -R assets/img dist/assets/
+cp assets/style.css assets/app.js assets/content.js assets/logo.jpg assets/mark.jpg assets/favicon.png dist/assets/
+# 新增的静态资源也要加进上面这行，否则上线后会 404
 [ -f CNAME ] && cp CNAME dist/ || true
 
 echo "→ 产物："

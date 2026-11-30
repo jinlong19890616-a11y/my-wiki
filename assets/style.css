@@ -1,9 +1,9 @@
-/* 文档站 —— 设计令牌与布局
+/* 臻影 · 帮助中心 —— 设计令牌与布局
    深色为默认，浅色可切换（跟随系统 / 手动） */
 
 :root {
   --bg: #0a0c10;
-  --bg-glow: rgba(91, 157, 255, 0.10);
+  --bg-glow: rgba(224, 184, 74, 0.10);
   --surface: #10141b;
   --surface-2: #151a23;
   --surface-3: #1b212c;
@@ -12,10 +12,12 @@
   --text: #e9edf5;
   --text-2: #c3ccda;
   --muted: #8d99ac;
-  --accent: #5b9dff;
-  --accent-ink: #9cc4ff;
-  --accent-soft: rgba(91, 157, 255, 0.13);
-  --accent-line: rgba(91, 157, 255, 0.34);
+  --accent: #e0b84a;
+  --accent-hover: #f0cc68;
+  --accent-contrast: #1a1204;
+  --accent-ink: #f0d27a;
+  --accent-soft: rgba(224, 184, 74, 0.13);
+  --accent-line: rgba(224, 184, 74, 0.34);
   --ok: #3ddc97;
   --warn: #ff7a6b;
   --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
@@ -28,7 +30,7 @@
 
 [data-theme="light"] {
   --bg: #fbfbfc;
-  --bg-glow: rgba(91, 157, 255, 0.18);
+  --bg-glow: rgba(212, 175, 55, 0.20);
   --surface: #ffffff;
   --surface-2: #f5f6f8;
   --surface-3: #eef0f4;
@@ -37,10 +39,12 @@
   --text: #11151c;
   --text-2: #333c4a;
   --muted: #626d7e;
-  --accent: #2563c9;
-  --accent-ink: #1b4fa8;
-  --accent-soft: rgba(91, 157, 255, 0.18);
-  --accent-line: rgba(37, 99, 201, 0.32);
+  --accent: #9a7008;
+  --accent-hover: #b58410;
+  --accent-contrast: #fff8e6;
+  --accent-ink: #7d5a08;
+  --accent-soft: rgba(212, 175, 55, 0.20);
+  --accent-line: rgba(154, 112, 8, 0.32);
   --ok: #0f8a5f;
   --warn: #c0392b;
   --shadow: 0 18px 48px rgba(17, 21, 28, 0.12);
@@ -66,7 +70,7 @@ body::before {
   height: 520px;
   background:
     radial-gradient(680px 320px at 22% -10%, var(--bg-glow), transparent 70%),
-    radial-gradient(520px 260px at 82% -18%, rgba(120, 160, 255, 0.07), transparent 70%);
+    radial-gradient(520px 260px at 82% -18%, rgba(224, 184, 74, 0.06), transparent 70%);
   pointer-events: none;
   z-index: -1;
 }
@@ -209,9 +213,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #0a1626;
+  color: var(--accent-contrast);
 }
-.btn-primary:hover { background: #7db4ff; }
+.btn-primary:hover { background: var(--accent-hover); }
 
 /* ── 三栏骨架 ───────────────────────────────────────── */
 .layout {
@@ -607,7 +611,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 @media (min-width: 861px) { .sidebar-close { display: none; } }
 
-::selection { background: rgba(91, 157, 255, 0.30); color: var(--text); }
+::selection { background: rgba(224, 184, 74, 0.32); color: var(--text); }
 
 /* 滚动条 */
 .sidebar::-webkit-scrollbar, .toc::-webkit-scrollbar, .search-results::-webkit-scrollbar { width: 6px; }
@@ -615,7 +619,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   background: var(--line); border-radius: 3px;
 }
 
-mark { background: rgba(91, 157, 255, 0.35); color: inherit; border-radius: 2px; padding: 0 1px; }
+mark { background: rgba(224, 184, 74, 0.38); color: inherit; border-radius: 2px; padding: 0 1px; }
 
 /* ── 侧栏补充：抽屉头、移动搜索、底部链接 ───────────── */
 .drawer-head, .sidebar-search { display: none; }
@@ -652,4 +656,25 @@ mark { background: rgba(91, 157, 255, 0.35); color: inherit; border-radius: 2px;
   .sidebar-search .search-box { display: block; width: 100%; }
   .sidebar-search .search-results { top: 40px; max-height: 46vh; }
   .sidebar-foot { display: none; }
+}
+
+
+/* ── 品牌图片 ─────────────────────────────────────── */
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.hero-logo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  margin: 4px 0 18px;
+  border-radius: 18px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
