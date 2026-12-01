@@ -91,7 +91,7 @@ window.WIKI = {
 <h2 id="features">系统能做什么</h2>
 <ul>
   <li><strong>整理好的片库</strong>：媒体管理、刮削与整理由服务端统一完成，海报、简介、剧集与演职员信息齐全。</li>
-  <li><strong>谷歌网盘存储 + 独立服务器直连</strong>：片源存放在谷歌网盘，由独立服务器（10G 带宽）直连分发给客户端；站点<strong>不提供 302 跳转，也没有多节点分流</strong>。Pro 直连线路见「<a href="#/plans">付费方案</a>」。</li>
+  <li><strong>谷歌网盘存储 + 独立服务器直连</strong>：片源存放在谷歌网盘，由独立服务器（10G 带宽）直连分发给客户端。</li>
   <li><strong>只提供直连，不转码</strong>：服务端把片源原样传给客户端，画质取决于片源本身；播放设备需要能本地解码，详见「<a href="#/playback">播放与画质</a>」。</li>
   <li><strong>跨设备续播</strong>：观看历史、收藏与播放进度记录在服务端，换设备接着看。</li>
   <li><strong>求片与字幕</strong>：求片订阅会进入后台审核并联动寻源入库；字幕中心支持在线字幕源与翻译。</li>
@@ -378,7 +378,7 @@ Object.assign(window.WIKI.pages, {
 <p>客户端里可以切换音轨。设备只有立体声时选 AAC / 立体声轨，避免选了 TrueHD / DTS-HD 却听不到声音；有回音壁或功放时再选原声音轨并开启直通。服务端不转码，不会自动把无损音轨转成 AAC。</p>
 
 <h2 id="routes">存储与播放线路</h2>
-<p>片源存放在<strong>谷歌网盘</strong>，播放由站点的<strong>独立服务器（10G 带宽）</strong>直连分发给客户端；站点<strong>不提供 302 跳转，也没有多节点分流</strong>。控制中心会按账号权限下发可用线路：</p>
+<p>片源存放在<strong>谷歌网盘</strong>，播放由站点的<strong>独立服务器（10G 带宽）</strong>直连分发给客户端。控制中心会按账号权限下发可用线路：</p>
 <table>
   <thead><tr><th>线路</th><th>说明</th></tr></thead>
   <tbody>

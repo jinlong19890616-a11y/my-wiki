@@ -2,7 +2,7 @@
 
 纯静态、零依赖的影音服务文档站：墨黑 + 香槟金主题、左侧常驻目录、站内搜索、深浅主题、hash 路由，不需要构建工具、数据库或 CDN，托管在 GitHub Pages。
 
-- 正式地址：<https://aa.aurx.top/>
+- 正式地址：<https://wiki.kingemby.com/>
 - 备用地址：<https://jinlong19890616-a11y.github.io/my-wiki/>
 - 仓库：<https://github.com/jinlong19890616-a11y/my-wiki>
 
@@ -25,7 +25,7 @@ my-wiki/
 │   └── favicon.png               浏览器图标（64×64）
 ├── .github/workflows/pages.yml   GitHub Pages 自动部署
 ├── deploy.sh                     构建 dist/（工作流会调用）
-├── CNAME                         自定义域名 aa.aurx.top
+├── CNAME                         自定义域名 wiki.kingemby.com
 ├── robots.txt
 └── README.md
 ```
@@ -96,17 +96,17 @@ python3 -m http.server 8080
 
 `deploy.sh` 会自动把产物里 `?v=` 换成构建时间（绕开浏览器缓存），生成 `404.html`，并把 `CNAME` 复制进产物。仓库需为 public。
 
-## 绑定自定义域名：aa.aurx.top
+## 绑定自定义域名：wiki.kingemby.com
 
-DNS 托管在 Cloudflare。**当前状态（2026-11-30）**：已绑定完成，`https://aa.aurx.top/` 返回 200，HTTPS 证书由 GitHub 自动签发，Enforce HTTPS 已开启；`github.io` 地址仍可访问。
+DNS 托管在 Cloudflare。**当前状态（2026-12-01）**：`https://wiki.kingemby.com/` 为正式地址，`dig +short wiki.kingemby.com CNAME` 返回 `jinlong19890616-a11y.github.io.`，HTTPS 证书由 GitHub 自动签发，Enforce HTTPS 已开启；`github.io` 地址仍可访问。旧地址 `https://aa.aurx.top/` 已于 2026-12-01 停用。
 
 配置记录（供迁移或重建时参考）：
 
-1. Cloudflare → `aurx.top` → DNS：`CNAME` / 名称 `aa` / 目标 `jinlong19890616-a11y.github.io` / 代理状态**仅 DNS（灰云）**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
-2. 等记录生效，确认 `dig +short aa.aurx.top CNAME` 返回 `jinlong19890616-a11y.github.io.`。
-3. 仓库根目录 `CNAME` 文件内容只有一行 `aa.aurx.top`；`deploy.sh` 会把它复制进 `dist/`，保证每次 Actions 部署都不会丢掉域名配置。
-4. **还要显式登记一次 custom domain**：Settings → Pages → Custom domain 填 `aa.aurx.top`，或用 API `gh api -X PUT repos/<owner>/<repo>/pages -f cname=aa.aurx.top`。只放 `CNAME` 文件不够，GitHub 不会自动把域名和仓库关联起来。
-5. 登记后**重跑一次工作流**（Actions → Run workflow）刷新 Pages 后端与 CDN 缓存，再确认 Enforce HTTPS 已开启。
+1. Cloudflare → `kingemby.com` → DNS：`CNAME` / 名称 `wiki` / 目标 `jinlong19890616-a11y.github.io` / 代理状态**仅 DNS（灰云）**。不要开橙云代理，否则 GitHub 无法完成域名校验与证书签发。
+2. 等记录生效，确认 `dig +short wiki.kingemby.com CNAME` 返回 `jinlong19890616-a11y.github.io.`。
+3. 仓库根目录 `CNAME` 文件内容只有一行 `wiki.kingemby.com`；`deploy.sh` 会把它复制进 `dist/`，保证每次 Actions 部署都不会丢掉域名配置。
+4. **还要显式登记一次 custom domain**：Settings → Pages → Custom domain 填 `wiki.kingemby.com`，或用 API `gh api -X PUT repos/<owner>/<repo>/pages -f cname=wiki.kingemby.com`。只放 `CNAME` 文件不够，GitHub 不会自动把域名和仓库关联起来。
+5. GitHub 只认当前登记的 custom domain，换域名后旧域名会立即失效。登记后**重跑一次工作流**（Actions → Run workflow）刷新 Pages 后端与 CDN 缓存，等证书签发完成后再确认 Enforce HTTPS 已开启。
 
 > 排查提示：只改 DNS、没登记 custom domain 时，访问新域名会看到 GitHub 的 `Site not found / There isn't a GitHub Pages site here` 404 页面，HTTPS 还会报证书名称不匹配。证书签发后如果仍是 404，多半是 CDN 缓存了旧页面，重跑一次部署或加随机查询参数即可绕过。
 
@@ -140,6 +140,7 @@ DNS 托管在 Cloudflare。**当前状态（2026-11-30）**：已绑定完成，
 - 求片流程按站点实际入口改写：Bot 里发 `/start` 呼出菜单 → 打开网页版的求片功能，或直接在控制中心使用求片功能。**不要改回参考站「私聊机器人发片名、选条目订阅」的旧写法**。
 - **播放链路（站点所有者确认，2026-12-01）**：片源存放在**谷歌网盘**，播放由**独立服务器（10G 带宽）直连分发**；站点**不提供 302 跳转，也没有多节点分流**。**不要写回**「站点直连 302 / 个人转存播放 / 节点分流」或「晚高峰受出口节点拥塞」这类说法。服务器测评：<https://nodequality.com/r/XhoiykPJ93xNDwHrVJlHxKXU9r4jbsQc>（AMD EPYC 7281 16 核 32 线程 / 128 GB 内存 / 双 10-Gigabit 网卡 / 2×3.84 TB SSD）。
 - **面向访客的页面不写内部系统名**：首页原先那行「自托管 YiYi Media / YiYi Control Center / 兼容 Emby 协议」的介绍已删除，不要加回去；内部名称只记录在本 README 的维护说明里。客户端章节里「兼容 Emby 协议」属于选播放器必需的操作提示，保留。
+- **面向访客只讲结论，不展开实现细节**：首页与「播放与画质」页都只写「片源存放在谷歌网盘，由独立服务器（10G 带宽）直连分发给客户端」这一句，不要写 302、节点分流、网卡型号，也不要写成「不提供 302 / 没有多节点分流」这类否定式的解释；技术依据只保留在本 README 的维护说明里，用于防止写回旧错误。
 
 ## 来源与许可
 
