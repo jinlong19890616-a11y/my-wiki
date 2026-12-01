@@ -93,6 +93,7 @@ window.WIKI = {
 <ul>
   <li><strong>整理好的片库</strong>：媒体管理、刮削与整理由服务端统一完成，海报、简介、剧集与演职员信息齐全。</li>
   <li><strong>多种播放线路</strong>：站点直连 302、个人转存播放与节点分流，可按网络情况选择；Pro 直连线路见「<a href="#/plans">付费方案</a>」。</li>
+  <li><strong>只提供直连，不转码</strong>：服务端把片源原样传给客户端，画质取决于片源本身；播放设备需要能本地解码，详见「<a href="#/playback">播放与画质</a>」。</li>
   <li><strong>跨设备续播</strong>：观看历史、收藏与播放进度记录在服务端，换设备接着看。</li>
   <li><strong>求片与字幕</strong>：求片订阅会进入后台审核并联动寻源入库；字幕中心支持在线字幕源与翻译。</li>
   <li><strong>账号与安全</strong>：注册码、邀请与续期码、到期提醒与宽限期、Telegram 绑定、二次验证与登录审批。</li>
@@ -105,14 +106,14 @@ window.WIKI = {
 <ul>
   <li>一个 <strong>Telegram 账号</strong>（用于绑定、验证与 Bot 面板）。</li>
   <li>一个<strong>注册码</strong>（群内获取，有有效期与使用次数限制）。</li>
-  <li>一台要观看的设备，以及建议 20 Mbps 以上的网络。</li>
+  <li>一台能解码片源的设备（服务端不转码，4K 原盘需要设备与客户端支持 HEVC / HDR 等格式），以及建议 20 Mbps 以上的网络。</li>
 </ul>
 
 <h2 id="next">接下来</h2>
 <div class="cards">
   <a class="card" href="#/plans">
     <div class="card-title">先看付费方案</div>
-    <div class="card-desc">三种方案：68 元观看保号、6 元月付含 Pro 直连线路、白名单套餐。</div>
+    <div class="card-desc">68 元保号（每月单次看满 5 分钟自动续 30 天）、6 元月付含 Pro 直连、白名单套餐免保号与服同寿。</div>
   </a>
   <a class="card" href="#/register">
     <div class="card-title">还没有账号</div>
@@ -254,7 +255,7 @@ Object.assign(window.WIKI.pages, {
 
   clients: {
     title: "客户端怎么选",
-    desc: "兼容 Emby 协议；站点对客户端做访问管控，请先确认在允许范围内。",
+    desc: "兼容 Emby 协议；本站不转码，请选能本地解码片源的客户端。",
     body: `
 <h2 id="table">按平台推荐</h2>
 <table>
@@ -262,7 +263,7 @@ Object.assign(window.WIKI.pages, {
   <tbody>
     <tr><td>iPhone / iPad</td><td><strong>SenPlayer</strong><br>Infuse · VidHub · Fileball</td><td>SenPlayer 对 Emby 支持完整、字幕与音轨切换方便；Infuse 画质与格式兼容性最好，但订阅价格较高。</td></tr>
     <tr><td>Apple TV</td><td><strong>SenPlayer</strong><br>Infuse</td><td>电视端优先选支持遥控器操作与杜比视界的客户端，播放原盘更稳。</td></tr>
-    <tr><td>Android 手机 / 平板</td><td><strong>Yamby</strong><br>Emby 官方客户端</td><td>Yamby 针对 Emby 做了优化，支持直连与转码切换。</td></tr>
+    <tr><td>Android 手机 / 平板</td><td><strong>Yamby</strong><br>Emby 官方客户端</td><td>Yamby 针对 Emby 做了优化，直接播放与字幕、音轨切换都比较顺手。</td></tr>
     <tr><td>Android TV / 电视盒子</td><td><strong>Emby for Android TV</strong><br>Yamby TV 版</td><td>注意电视端对 HEVC、AV1 的硬解能力，老盒子看 4K 可能会卡。</td></tr>
     <tr><td>Windows / macOS</td><td>浏览器网页播放<br>Emby Theater · Infuse (macOS)</td><td>电脑上直接用浏览器最省事；追求原盘画质与 HDR 时用桌面客户端。</td></tr>
   </tbody>
@@ -271,9 +272,9 @@ Object.assign(window.WIKI.pages, {
 <h2 id="emby">为什么是 Emby 客户端</h2>
 <p>臻影的播放接口与 Emby 兼容，所以任何支持「添加 Emby 服务器」的 App 都能接入，不必等官方出 App。选客户端时看三点：</p>
 <ul>
-  <li><strong>能不能直连</strong>：原盘、4K、HDR 片源只有直连才能保证画质；</li>
+  <li><strong>能不能本地解码</strong>：本站不提供转码，客户端与设备必须能解 HEVC / AV1 / HDR 等格式，否则 4K 原盘会直接播不了；</li>
   <li><strong>字幕是否好用</strong>：内封字幕识别、外挂字幕加载、在线搜索；</li>
-  <li><strong>是否通过访问管控</strong>：后台「访问管控」按客户端标识做黑/白名单与请求频次限制，极小众或改包的客户端可能被拒绝，报错通常是「客户端不受支持」。需要放行时见「<a href="#/plans">白名单套餐</a>」。</li>
+  <li><strong>是否通过访问管控</strong>：后台「访问管控」按客户端标识做黑/白名单与请求频次限制，极小众或改包的客户端可能被拒绝，报错通常是「客户端不受支持」。需要放行时在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 说明客户端名称与版本，咨询群管理。</li>
 </ul>
 
 <h2 id="avoid">不太建议的选择</h2>
@@ -311,7 +312,7 @@ Object.assign(window.WIKI.pages, {
   <li>类型选 Emby，名称随便写。</li>
   <li>粘贴服务器地址。若客户端把协议、主机、端口拆成三栏，按上表填写。</li>
   <li>输入账号密码，点连接。首次连接会拉取片库，片库大时可能需要几十秒。</li>
-  <li>连上后建议在客户端设置里打开「直接播放 / Direct Play」，减少服务端转码。</li>
+  <li>连上后在客户端设置里打开「直接播放 / Direct Play」并选「原画」。本站不提供转码，客户端必须能本地解码片源，否则会提示「无兼容的流」或播放失败。</li>
 </ol>
 
 <h2 id="trouble">连不上时</h2>
@@ -337,17 +338,23 @@ Object.assign(window.WIKI.pages, {
 
   playback: {
     title: "播放与画质",
-    desc: "直连、转码、码率与 HDR：看懂这几个词就不会选错。",
+    desc: "本站不提供转码：只走直连，画质与能否播放取决于片源和客户端解码能力。",
     body: `
-<h2 id="direct">直连与转码</h2>
+<h2 id="direct">只提供直连，不提供转码</h2>
+<p>服务端把片源文件原样传给客户端（Direct Play / 302 直连），<strong>不做任何实时转码</strong>：不会按带宽自动降码率，也不会把 HEVC、AV1、TrueHD 等格式转成设备能播的版本。画质等于片源本身，能不能播全看客户端和设备的解码能力。</p>
 <table>
-  <thead><tr><th>方式</th><th>含义</th><th>什么时候用</th></tr></thead>
+  <thead><tr><th>会遇到什么</th><th>该怎么处理</th></tr></thead>
   <tbody>
-    <tr><td><strong>直连 Direct Play</strong></td><td>把原始文件原样传给客户端，服务端不做任何处理</td><td>带宽足够、客户端能解码该格式。画质最好，服务端压力最小</td></tr>
-    <tr><td><strong>转码 Transcode</strong></td><td>服务端实时把视频/音频转成客户端能播的格式</td><td>带宽不足、设备不支持该编码、或需要烧录字幕时</td></tr>
+    <tr><td>客户端里的「清晰度 / 码率 / 自动转码」选项</td><td>这类设置依赖服务端转码，本站不会生效，选了反而可能提示「无兼容的流」或播放失败。请保持<strong>原画 / 直接播放 Direct Play</strong>。</td></tr>
+    <tr><td>设备不支持片源编码（HEVC / AV1 / 杜比视界等）</td><td>换支持硬解的客户端或设备，或改选片库里编码更通用的版本；服务端不会替你转换。</td></tr>
+    <tr><td>带宽不够、画面缓冲</td><td>没有自动降档，只能改选低码率版本的片源（如 1080p 代替 4K 原盘），或改善网络与线路。</td></tr>
+    <tr><td>选了 TrueHD / DTS-HD 音轨却没声音</td><td>改选 AAC / 立体声音轨；服务端不会把音轨转成兼容格式。</td></tr>
   </tbody>
 </table>
-<p>转码会占用服务端 CPU/GPU，画质也有损失。能直连就直连：在客户端设置里把「直接播放」「Direct Stream」打开，并允许 HEVC / HDR 直通。</p>
+
+<div class="callout callout-warn">
+  <p>报「转码失败 / 没有兼容的流」时，不要反复重试，也别去调画质档位：先确认客户端已开启直接播放，再换片源版本或设备。排查顺序见「<a href="#/network">网络与卡顿</a>」。</p>
+</div>
 
 <h2 id="bitrate">码率与带宽</h2>
 <table>
@@ -359,17 +366,17 @@ Object.assign(window.WIKI.pages, {
     <tr><td>4K 原盘 Remux</td><td>80 Mbps 以上</td><td>千兆局域网 / 500 Mbps 宽带</td></tr>
   </tbody>
 </table>
-<p>实际能否流畅播放还取决于线路质量与晚高峰拥塞。移动网络下建议把播放码率限制在 8 – 15 Mbps。</p>
+<p>上表是<strong>片源本身的码率</strong>，不是可以切换的清晰度档位。因为不转码，弱网下只能改选片库里更低码率的版本，不能靠客户端设置让服务端降档。移动网络优先选 8 – 15 Mbps 以内的片源版本。</p>
 
 <h2 id="hdr">HDR 与杜比视界</h2>
 <ul>
   <li>电视支持 HDR 且客户端支持直通时，画面会明显更通透；</li>
-  <li>手机或显示器不支持 HDR 时，让客户端做色调映射（tone mapping），否则画面会发灰；</li>
+  <li>手机或显示器不支持 HDR 时，色调映射（tone mapping）必须由客户端完成，否则画面会发灰，服务端不会代做；</li>
   <li>杜比视界片源需要整条链路支持，任何一环不支持都会回落到 HDR10 或 SDR。</li>
 </ul>
 
 <h2 id="audio">音轨选择</h2>
-<p>客户端里可以切换音轨。设备只有立体声时选 AAC / 立体声轨，避免选了 TrueHD / DTS-HD 却听不到声音；有回音壁或功放时再选原声音轨并开启直通。</p>
+<p>客户端里可以切换音轨。设备只有立体声时选 AAC / 立体声轨，避免选了 TrueHD / DTS-HD 却听不到声音；有回音壁或功放时再选原声音轨并开启直通。服务端不转码，不会自动把无损音轨转成 AAC。</p>
 
 <h2 id="routes">播放线路</h2>
 <p>控制中心会按账号权限下发可用线路。常见的两类：</p>
@@ -380,10 +387,10 @@ Object.assign(window.WIKI.pages, {
     <tr><td><strong>Pro 直连线路</strong></td><td>面向月付方案的直连通道，链路更短、适合高码率与 4K 原盘。是否可用取决于账号方案，详见「<a href="#/plans">付费方案</a>」。</td></tr>
   </tbody>
 </table>
-<p>账号设有播放流量配额，控制中心可查看用量。切换线路后如果仍卡，先按「<a href="#/network">网络与卡顿</a>」排查本地网络。</p>
+<p>账号设有播放流量配额，控制中心可查看用量。切换线路只改善链路，不会带来转码或降码率；如果仍卡，先按「<a href="#/network">网络与卡顿</a>」排查本地网络。</p>
 
 <div class="callout callout-tip">
-  <p>卡顿先别急着换客户端：把码率从「原画」降到 20 Mbps 试一分钟，如果立刻流畅，就是带宽问题，不是片源或账号问题。</p>
+  <p>卡顿别去调客户端的画质档位——本站不转码，那个设置不会生效。改选一部低码率片源试 30 秒，流畅了就是带宽问题。</p>
 </div>
 `,
   },
@@ -435,11 +442,12 @@ Object.assign(window.WIKI.pages, {
 
   network: {
     title: "网络与卡顿",
-    desc: "按这个顺序排查，八成问题在第一、二步就能定位。",
+    desc: "按这个顺序排查；本站不转码，别指望客户端的清晰度档位。",
     body: `
 <h2 id="checklist">排查清单</h2>
+<p>本站<strong>不提供转码</strong>，客户端里的「清晰度 / 码率」档位不会生效，排查时不要靠它降档；要对比就换一部低码率片源。</p>
 <ol class="steps">
-  <li><b>先降码率试 30 秒</b><span>把播放码率从「原画」降到 20 Mbps。立刻流畅 → 带宽或线路问题；仍然卡 → 继续往下看。</span></li>
+  <li><b>换一部低码率片源试 30 秒</b><span>用 1080p 版本代替 4K 原盘试同一段。立刻流畅 → 带宽或线路问题；仍然卡 → 继续往下看。</span></li>
   <li><b>换一台设备 / 换一个网络</b><span>同一 Wi-Fi 下换手机，或手机切 5G。用来区分是设备解码问题还是网络问题。</span></li>
   <li><b>关掉代理与加速器</b><span>VPN、Clash、公司代理都会让长连接不稳定，表现为播几分钟断一次。</span></li>
   <li><b>看是不是特定片源</b><span>只有 4K 原盘卡，其他正常 → 带宽或设备解码能力不足，属正常现象。</span></li>
@@ -447,7 +455,7 @@ Object.assign(window.WIKI.pages, {
 </ol>
 
 <h2 id="peak">为什么晚上更卡</h2>
-<p>晚高峰（20:00 – 24:00）国际出口与本地宽带都会拥塞，同样的片源白天能直连、晚上只能转码。这不是账号问题，也不是「被限速」。这个时段看高码率片源，建议主动把码率限制在 15 – 25 Mbps。</p>
+<p>晚高峰（20:00 – 24:00）国际出口与本地宽带都会拥塞，同一部高码率片源白天流畅、晚上缓冲。这不是账号问题，也不是「被限速」。本站<strong>不转码、不会自动降档</strong>，这个时段建议改选 1080p 等低码率版本，或错峰观看。</p>
 
 <h2 id="wifi">Wi-Fi 还是网线</h2>
 <ul>
@@ -517,8 +525,9 @@ Object.assign(window.WIKI.pages, {
 <p>注册时填写的 Telegram 数字 ID 用于找回账号与接收通知。更换 Telegram 账号后，请到 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 联系管理更新，否则可能无法通过验证。</p>
 
 <h2 id="expiry">到期与续费</h2>
-<p>控制中心会显示账号到期时间。系统设有<strong>到期提醒、宽限期与自动续期规则</strong>，具体期限以控制中心与群公告为准；到期后账号会被停用，播放记录与收藏通常保留。</p>
-<p>续费使用后台发放的<strong>续期码 / 兑换码</strong>，在控制中心兑换即可。续期码请从群公告指定渠道获取，不要向私聊索要「内部折扣」的人付款，也不要把兑换码发到群里。方案切换与价格见「<a href="#/plans">付费方案</a>」。</p>
+<p>控制中心会显示账号到期时间。后台已开启<strong>播放续期</strong>（触发时长 5 分钟 / 延长天数 30 天）：单次播放的有效时长达到 <strong>5 分钟</strong>，系统就把账号有效期<strong>补足到 30 天</strong>，不是在原到期日上再叠加 30 天。该规则只对<strong>有到期时间且尚未过期</strong>的账号生效；<strong>永久账号（白名单套餐）不参与播放续期</strong>，已过期的账号也不能靠再看一次自动恢复。</p>
+<p>系统另设有到期提醒与宽限期，具体期限以控制中心与群公告为准；到期后账号会被停用，播放记录与收藏通常保留。是否触发续期，以控制中心显示的到期时间为准。</p>
+<p>月付方案续费使用后台发放的<strong>续期码 / 兑换码</strong>，在控制中心兑换即可。续期码请从群公告指定渠道获取，不要向私聊索要「内部折扣」的人付款，也不要把兑换码发到群里。各方案的保号与有效期规则见「<a href="#/plans">付费方案</a>」。</p>
 
 <div class="callout callout-warn">
   <p>管理不会私聊索要密码、验证码，也不会要求远程控制你的设备。遇到此类消息，直接在群里核实。</p>
@@ -594,10 +603,10 @@ Object.assign(window.WIKI.pages, {
 <p>先下拉刷新片库；再确认账号状态正常（到期/停用会看不到内容）；最后检查客户端是否选错了服务器配置。新账号首次同步可能需要几十秒。</p>
 
 <h3 id="q-stuck">播放一直转圈</h3>
-<p>把码率降到 20 Mbps 试 30 秒。流畅了就是带宽问题；仍转圈就换设备或换网络，排除客户端解码问题。排查顺序见「<a href="#/network">网络与卡顿</a>」。</p>
+<p>本站不转码，客户端的清晰度 / 码率档位不会生效，别在那儿反复调。改选一部低码率片源试 30 秒，流畅了就是带宽问题；仍转圈就换设备或换网络，排除客户端解码问题。排查顺序见「<a href="#/network">网络与卡顿</a>」。</p>
 
 <h3 id="q-client">提示客户端不受支持</h3>
-<p>站点「访问管控」按客户端标识做黑/白名单与频次限制。改用推荐列表里的客户端（SenPlayer、Infuse、Yamby、Emby 官方），不要用改包版或来路不明的聚合 App；确需放行见「<a href="#/plans">白名单套餐</a>」。</p>
+<p>站点「访问管控」按客户端标识做黑/白名单与频次限制。改用推荐列表里的客户端（SenPlayer、Infuse、Yamby、Emby 官方），不要用改包版或来路不明的聚合 App；确需放行在群里说明客户端名称与版本咨询管理。这里的黑白名单与「白名单套餐」不是一回事。</p>
 
 <h3 id="q-subtitle">字幕乱码 / 不同步</h3>
 <p>乱码改编码为 GBK 或 Auto；不同步用字幕偏移按 0.5 秒微调。详见「<a href="#/subtitle">字幕</a>」。</p>
@@ -619,13 +628,16 @@ Object.assign(window.WIKI.pages, {
 <h2 id="q-plan">付费方案</h2>
 
 <h3 id="q-plans">有哪几种方案，怎么选</h3>
-<p>目前三种：<strong>68 元观看保号</strong>、<strong>6 元月付（含 Pro 直连线路）</strong>、<strong>白名单套餐</strong>。对比与选择建议见「<a href="#/plans">付费方案</a>」，具体权益与开通方式以群公告、控制中心显示为准。</p>
+<p>目前三种：<strong>68 元观看保号</strong>（每月单次播放满 5 分钟自动续 30 天）、<strong>6 元月付（含 Pro 直连线路）</strong>、<strong>白名单套餐</strong>（与保号同权益、免保号、与服同寿）。对比与选择建议见「<a href="#/plans">付费方案</a>」，具体权益与开通方式以群公告、控制中心显示为准。</p>
 
 <h3 id="q-pro">Pro 直连线路是什么</h3>
-<p>链路更短的播放通道，适合 4K、高码率原盘与网络条件较好的设备。属于月付方案权益，账号下发的可用线路以控制中心为准。</p>
+<p>链路更短的播放通道，适合 4K、高码率原盘与网络条件较好的设备。属于月付方案权益，账号下发的可用线路以控制中心为准。它只改善链路：本站不提供转码，设备解码不了片源时，换线路也播不了。</p>
 
 <h3 id="q-allowlist">白名单套餐解决什么问题</h3>
-<p>用于需要放行特定客户端标识的场景。站点默认按黑/白名单与频次做访问管控，被拒绝时会提示「客户端不受支持」；白名单套餐的适用范围与价格见群公告。</p>
+<p>它是<strong>账号有效期方案</strong>：观看权益与 68 元保号套餐相同，但账号永久有效、与服同寿，<strong>不用每月播放保号</strong>，也不参与播放续期。名字里的「白名单」指账号长期名单，与后台访问管控的客户端黑白名单不是一回事；价格与开通方式见群公告。</p>
+
+<h3 id="q-keep">68 元保号是怎么续期的</h3>
+<p>后台「播放续期」已开启：单次播放有效时长达到 5 分钟，系统把账号有效期补足到 30 天。仅对未过期、有到期时间的账号生效；永久账号不触发，已过期账号不能靠再看一次恢复。是否触发以控制中心的到期时间为准。</p>
 
 <h3 id="q-switch">能换方案吗</h3>
 <p>可以咨询群管理，按公告规则处理；已发放的注册码、续期码与到期时间以控制中心记录为准。</p>
@@ -633,7 +645,7 @@ Object.assign(window.WIKI.pages, {
 <h2 id="q-other">其他</h2>
 
 <h3 id="q-slow">为什么同一部片别人不卡，我卡</h3>
-<p>与本地带宽、Wi-Fi 质量、设备解码能力、所在地区线路都有关。先按「网络与卡顿」自查，再把片名、时间、客户端版本发给管理。</p>
+<p>与本地带宽、Wi-Fi 质量、设备解码能力、所在地区线路都有关。本站不转码，别人设备能解的片源你的设备未必能解。先按「<a href="#/network">网络与卡顿</a>」自查，再把片名、时间、客户端版本发给管理。</p>
 
 <h3 id="q-report">怎么反馈问题最快</h3>
 <p>用「<a href="#/contact">联系与反馈</a>」里的模板，一次把账号名、时间、片名、客户端、错误原文给全，比反复问「在吗」快得多。</p>
@@ -753,30 +765,42 @@ Object.assign(window.WIKI.pages, {
 Object.assign(window.WIKI.pages, {
   plans: {
     title: "付费方案",
-    desc: "目前三种：68 元观看保号、6 元月付（含 Pro 直连线路）、白名单套餐。",
+    desc: "68 元观看保号靠每月播放续期，6 元月付含 Pro 直连，白名单套餐免保号、与服同寿。",
     body: `
 <h2 id="overview">三种方案</h2>
-<p>站点是付费、仅限授权用户的服务。开通后取得注册码创建账号，之后按方案续费。三种方案如下：</p>
+<p>站点是付费、仅限授权用户的服务。开通后取得注册码创建账号，之后按方案保号或续费。三种方案如下：</p>
 <table>
-  <thead><tr><th>方案</th><th>价格</th><th>适合谁</th></tr></thead>
+  <thead><tr><th>方案</th><th>价格</th><th>账号有效期</th><th>适合谁</th></tr></thead>
   <tbody>
-    <tr><td><strong>观看保号</strong></td><td><strong>68 元</strong></td><td>想一次开通、长期保留账号并正常观看的用户。</td></tr>
-    <tr><td><strong>月付 Pro</strong></td><td><strong>6 元 / 月</strong></td><td>按月使用，并且需要 <strong>Pro 直连线路</strong>看高码率、4K 原盘的用户。</td></tr>
-    <tr><td><strong>白名单套餐</strong></td><td>见群公告</td><td>使用特定客户端、需要放行客户端标识的用户。</td></tr>
+    <tr><td><strong>观看保号</strong></td><td><strong>68 元</strong>（一次开通）</td><td>30 天；每月单次播放满 5 分钟自动补足到 30 天</td><td>长期用、能保持每月至少看一次的用户。</td></tr>
+    <tr><td><strong>月付 Pro</strong></td><td><strong>6 元 / 月</strong></td><td>按月</td><td>需要 <strong>Pro 直连线路</strong>看高码率、4K 原盘的用户。</td></tr>
+    <tr><td><strong>白名单套餐</strong></td><td>见群公告</td><td><strong>与服同寿</strong>：永久有效，不用保号</td><td>不想操心保号、想一次到位长期保留账号的用户。</td></tr>
   </tbody>
 </table>
 
 <div class="callout callout-note">
-  <p>上表是方案与公开价格的速览。<strong>费用对应的周期、具体权益、开通与续费方式、白名单套餐价格</strong>，一律以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">Telegram 群公告</a> 和 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 实际显示为准。</p>
+  <p>上表是方案与公开价格的速览。<strong>白名单套餐价格、开通与付款方式、方案切换规则</strong>，一律以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">Telegram 群公告</a> 和 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 实际显示为准。</p>
 </div>
 
 <h2 id="keep">方案一：68 元观看保号</h2>
-<p>一次开通，获得观看资格并保留账号。适合不想每月操心、希望账号长期有效的用户。开播设备、可用线路与账号到期时间都可以在控制中心查看。</p>
+<p>一次开通 68 元，获得观看资格。账号有到期时间，靠后台的<strong>播放续期</strong>保持有效。该功能已开启，参数为「触发时长 <strong>5 分钟</strong> / 延长天数 <strong>30 天</strong>」：</p>
+<table>
+  <thead><tr><th>规则</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>怎么触发</td><td>单次播放的有效时长达到 <strong>5 分钟</strong>，即触发续期。</td></tr>
+    <tr><td>续多久</td><td>把账号有效期<strong>补足到 30 天</strong>，不是在原到期日上再叠加 30 天。</td></tr>
+    <tr><td>对谁生效</td><td>只对<strong>有到期时间且尚未过期</strong>的账号生效；永久账号不参与播放续期。</td></tr>
+    <tr><td>过期之后</td><td>已过期的账号不会通过播放续期复活，需要续费或在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 联系管理。</td></tr>
+  </tbody>
+</table>
 <ul>
-  <li>需要在控制中心确认自己的到期时间，别等到播放中断才想起来处理；</li>
-  <li>系统设有到期提醒与宽限期，具体期限以控制中心与群公告为准；</li>
+  <li>实操上就是<strong>每月随便挑一部片、单次看满 5 分钟</strong>，账号就继续有效；是否触发以控制中心显示的到期时间为准。</li>
+  <li>建议在控制中心记下自己的到期时间，别等播放中断才想起来；系统另有到期提醒与宽限期，具体期限以控制中心与群公告为准。</li>
   <li>账号只供本人使用，共享、转借会触发风控。</li>
 </ul>
+<div class="callout callout-tip">
+  <p>播放续期由服务端按有效播放时长自动完成，不用手动点续费，也不用每月兑换续期码。</p>
+</div>
 
 <h2 id="monthly">方案二：6 元月付（含 Pro 直连线路）</h2>
 <p>按月付费，包含 <strong>Pro 直连线路</strong>。链路更短，适合 4K、高码率原盘，以及对晚高峰卡顿比较敏感的用户。</p>
@@ -789,18 +813,18 @@ Object.assign(window.WIKI.pages, {
   </tbody>
 </table>
 <div class="callout callout-tip">
-  <p>换了线路还是卡？先看「<a href="#/network">网络与卡顿</a>」：本地带宽、Wi-Fi 与设备解码往往比线路影响更大。</p>
+  <p>Pro 直连只解决<strong>链路</strong>问题。本站不提供转码，设备解码不了片源时换线路也没用，见「<a href="#/playback">播放与画质</a>」与「<a href="#/network">网络与卡顿</a>」。</p>
 </div>
 
 <h2 id="allowlist">方案三：白名单套餐</h2>
-<p>站点通过后台「访问管控」对客户端标识做黑/白名单与请求频次限制，被拦截时客户端通常提示「客户端不受支持」。白名单套餐面向<strong>确实需要放行特定客户端</strong>的用户。</p>
+<p>这里的「白名单」指<strong>账号被列入长期有效的名单</strong>：观看权益与 68 元保号套餐相同，唯一区别是<strong>不用保号</strong>——账号为永久账号，<strong>与服同寿</strong>（服务器持续运行期间一直有效），没有到期时间，不需要每月播放 5 分钟，也不参与播放续期。</p>
 <ul>
-  <li>先用「<a href="#/clients">客户端怎么选</a>」里的推荐客户端试一次，多数情况不需要白名单；</li>
-  <li>确需放行时，在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 说明你要用的客户端名称与版本；</li>
-  <li>套餐价格、可放行的客户端范围与生效方式以群公告为准。</li>
+  <li>片库、求片、字幕中心等权益与保号套餐一致；可用线路以控制中心下发为准。</li>
+  <li>价格、开通方式与名额以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">群公告</a> 为准，账号是否已生效可在控制中心确认。</li>
+  <li>「与服同寿」指账号不设到期时间；服务迁移、长期停运等情形以群公告为准。</li>
 </ul>
-<div class="callout callout-warn">
-  <p>改包客户端、伪造标识、脚本批量请求属于规避访问管控的行为，即使有白名单也不允许，见「<a href="#/rules">使用规范</a>」。</p>
+<div class="callout callout-note">
+  <p>别和后台「访问管控」里的客户端黑白名单搞混：那个是限制 / 放行客户端标识的机制，白名单套餐是<strong>账号有效期方案</strong>。客户端被提示「不受支持」见「<a href="#/clients">客户端怎么选</a>」。</p>
 </div>
 
 <h2 id="how">怎么开通与续费</h2>
@@ -808,14 +832,20 @@ Object.assign(window.WIKI.pages, {
   <li><b>确认方案</b><span>在本页对比三种方案，拿不准就在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 问一句。</span></li>
   <li><b>按群公告完成开通</b><span>取得注册码 / 邀请码；价格与付款方式以群公告为准，不要向私聊索要「内部折扣」的人付款。</span></li>
   <li><b>注册并绑定</b><span>在 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 用注册码注册，绑定 Telegram，见「<a href="#/register">注册账号</a>」。</span></li>
-  <li><b>配置客户端</b><span>按「<a href="#/first-play">第一次播放</a>」添加服务器，确认账号下发的线路与到期时间。</span></li>
-  <li><b>续费</b><span>用续期码 / 兑换码在控制中心兑换，见「<a href="#/account">账号安全</a>」里的到期与续费。</span></li>
+  <li><b>配置客户端</b><span>按「<a href="#/first-play">第一次播放</a>」添加服务器，确认账号下发的线路与到期时间；本站不转码，客户端保持「原画 / 直接播放」。</span></li>
+  <li><b>保号 / 续费</b><span>保号套餐每月单次看满 5 分钟自动续期，白名单套餐无需续费；月付方案用续期码 / 兑换码在控制中心兑换，见「<a href="#/account">账号安全</a>」。</span></li>
 </ol>
 
 <h2 id="faq">常见问题</h2>
 
 <h3 id="q-which">选哪个方案</h3>
-<p>长期用、不想每月续 → 68 元观看保号；按月用、需要更短的直连链路看 4K → 6 元月付；客户端被访问管控拦截 → 先换推荐客户端，仍不行再问白名单套餐。</p>
+<p>不想再管到期时间 → 白名单套餐（与服同寿、免保号）；能保持每月至少看一次 → 68 元观看保号；需要更短的直连链路看 4K → 6 元月付。</p>
+
+<h3 id="q-keep">播放续期到底怎么算</h3>
+<p>单次播放有效时长满 5 分钟，系统把有效期补足到 30 天；只对未过期、有到期时间的账号生效。永久账号（白名单套餐）不触发，已过期账号也不能靠再看一次恢复。是否触发以控制中心的到期时间为准。</p>
+
+<h3 id="q-perm">白名单套餐是放行客户端吗</h3>
+<p>不是。它是「与保号套餐同权益、但账号永久有效」的方案，名字里的白名单指账号长期名单；客户端放行属于后台访问管控，是两件事。</p>
 
 <h3 id="q-both">68 元和月付能同时买吗</h3>
 <p>方案叠加、升级与切换规则以群公告为准，需要调整请直接问群管理，不要自行重复付款。</p>
@@ -824,7 +854,7 @@ Object.assign(window.WIKI.pages, {
 <p>价格、周期与权益可能随服务调整，本页只作速览。以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">群公告</a> 与 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 显示为准。</p>
 
 <h3 id="q-refund">到期后播放记录还在吗</h3>
-<p>到期会停用账号，但观看历史、收藏与进度通常保留；续费恢复后继续可用。具体保留范围以控制中心为准。</p>
+<p>到期会停用账号，但观看历史、收藏与进度通常保留；续费恢复后继续可用。白名单套餐是永久账号，没有到期这一说。</p>
 `,
   },
 });
