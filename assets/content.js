@@ -91,7 +91,7 @@ window.WIKI = {
 <h2 id="features">系统能做什么</h2>
 <ul>
   <li><strong>整理好的片库</strong>：媒体管理、刮削与整理由服务端统一完成，海报、简介、剧集与演职员信息齐全。</li>
-  <li><strong>多种播放线路</strong>：站点直连 302、个人转存播放与节点分流，可按网络情况选择；Pro 直连线路见「<a href="#/plans">付费方案</a>」。</li>
+  <li><strong>谷歌网盘存储 + 独立服务器直连</strong>：片源存放在谷歌网盘，由独立服务器（10G 带宽）直连分发给客户端；站点<strong>不提供 302 跳转，也没有多节点分流</strong>。Pro 直连线路见「<a href="#/plans">付费方案</a>」。</li>
   <li><strong>只提供直连，不转码</strong>：服务端把片源原样传给客户端，画质取决于片源本身；播放设备需要能本地解码，详见「<a href="#/playback">播放与画质</a>」。</li>
   <li><strong>跨设备续播</strong>：观看历史、收藏与播放进度记录在服务端，换设备接着看。</li>
   <li><strong>求片与字幕</strong>：求片订阅会进入后台审核并联动寻源入库；字幕中心支持在线字幕源与翻译。</li>
@@ -209,7 +209,7 @@ window.WIKI = {
 </ol>
 
 <h2 id="security-tip">登录后的第一件事</h2>
-<p>控制中心里能看到账号状态、到期时间与可用播放线路。建议先确认到期时间，再把播放地址保存下来，避免每次添加客户端都要重新查。</p>
+<p>控制中心里能看到账号状态、到期时间与当前可用的播放地址。建议先确认到期时间，再把地址保存下来，避免每次添加客户端都要重新查。</p>
 
 <h2 id="mfa">二次验证与登录审批</h2>
 <p>站点支持为账号开启 <strong>MFA / 二次验证</strong>，后台也会对新设备或异常登录做<strong>登录审批</strong>与安全事件记录。开启后请务必保存好一次性恢复码；手机丢失时凭恢复码或找管理重置，否则可能无法登录。</p>
@@ -228,7 +228,7 @@ Object.assign(window.WIKI.pages, {
 <h2 id="flow">完整流程</h2>
 <ol class="steps">
   <li><b>装一个客户端</b><span>手机、平板、电视或电脑，从「<a href="#/clients">客户端怎么选</a>」里挑一个。苹果设备推荐 SenPlayer 或 Infuse。</span></li>
-  <li><b>拿到服务器地址</b><span>登录 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">manage.kingemby.com</a>，在账号与线路信息里查看站点提供的播放地址（形如 <code>https://…</code>）。以页面显示为准，不要照抄网上流传的旧地址。</span></li>
+  <li><b>拿到服务器地址</b><span>登录 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">manage.kingemby.com</a>，在账号信息里查看站点提供的播放地址（形如 <code>https://…</code>）。以页面显示为准，不要照抄网上流传的旧地址。</span></li>
   <li><b>在客户端里添加服务器</b><span>选择 Emby 类型，粘贴地址，填入与网页端相同的账号名和密码。控制中心若提供「一键导入」按钮，直接点它会更省事。</span></li>
   <li><b>选片播放</b><span>进入片库，挑一部片子点播放。第一次播放会加载一会儿元数据和字幕，属于正常现象。</span></li>
 </ol>
@@ -340,7 +340,7 @@ Object.assign(window.WIKI.pages, {
     desc: "本站不提供转码：只走直连，画质与能否播放取决于片源和客户端解码能力。",
     body: `
 <h2 id="direct">只提供直连，不提供转码</h2>
-<p>服务端把片源文件原样传给客户端（Direct Play / 302 直连），<strong>不做任何实时转码</strong>：不会按带宽自动降码率，也不会把 HEVC、AV1、TrueHD 等格式转成设备能播的版本。画质等于片源本身，能不能播全看客户端和设备的解码能力。</p>
+<p>服务端把片源文件原样传给客户端（Direct Play 直连），<strong>不做任何实时转码</strong>：不会按带宽自动降码率，也不会把 HEVC、AV1、TrueHD 等格式转成设备能播的版本。画质等于片源本身，能不能播全看客户端和设备的解码能力。</p>
 <table>
   <thead><tr><th>会遇到什么</th><th>该怎么处理</th></tr></thead>
   <tbody>
@@ -377,12 +377,12 @@ Object.assign(window.WIKI.pages, {
 <h2 id="audio">音轨选择</h2>
 <p>客户端里可以切换音轨。设备只有立体声时选 AAC / 立体声轨，避免选了 TrueHD / DTS-HD 却听不到声音；有回音壁或功放时再选原声音轨并开启直通。服务端不转码，不会自动把无损音轨转成 AAC。</p>
 
-<h2 id="routes">播放线路</h2>
-<p>控制中心会按账号权限下发可用线路。常见的两类：</p>
+<h2 id="routes">存储与播放线路</h2>
+<p>片源存放在<strong>谷歌网盘</strong>，播放由站点的<strong>独立服务器（10G 带宽）</strong>直连分发给客户端；站点<strong>不提供 302 跳转，也没有多节点分流</strong>。控制中心会按账号权限下发可用线路：</p>
 <table>
   <thead><tr><th>线路</th><th>说明</th></tr></thead>
   <tbody>
-    <tr><td><strong>常规线路</strong></td><td>经由站点的网盘 302 / 节点分流播放，兼容性最好，晚高峰可能受出口拥塞影响。</td></tr>
+    <tr><td><strong>常规线路</strong></td><td>由独立服务器直连分发，绝大多数片源与客户端走这条，兼容性最好。</td></tr>
     <tr><td><strong>Pro 直连线路</strong></td><td>面向月付方案的直连通道，链路更短、适合高码率与 4K 原盘。是否可用取决于账号方案，详见「<a href="#/plans">付费方案</a>」。</td></tr>
   </tbody>
 </table>
@@ -466,10 +466,10 @@ Object.assign(window.WIKI.pages, {
 <h2 id="proxy">关于代理</h2>
 <p>如果直连速度不理想，可以尝试更换网络环境，但不建议在播放链路上叠加多层代理：每一层都可能带来额外的延迟与断流。使用代理时，确保客户端走的是全局或规则命中的同一条线路。</p>
 
-<h2 id="appletv">Apple TV 的线路模块</h2>
-<p>如果 Apple TV 通过 Surge / Egern / Loon / Shadowrocket / Stash 这类工具联网，可以在控制中心的「导入到 Apple TV」里选择<strong>播放地址</strong>和对应客户端，生成一个模块地址（<code>.sgmodule</code> 等），再粘贴到该 App 的「模块 / 安装模块」中安装。换线路时重新生成即可，旧的可以在同一页解除绑定。</p>
+<h2 id="appletv">Apple TV 的播放地址模块</h2>
+<p>如果 Apple TV 通过 Surge / Egern / Loon / Shadowrocket / Stash 这类工具联网，可以在控制中心的「导入到 Apple TV」里选择<strong>播放地址</strong>和对应客户端，生成一个模块地址（<code>.sgmodule</code> 等），再粘贴到该 App 的「模块 / 安装模块」中安装。更换播放地址或客户端时重新生成即可，旧的可以在同一页解除绑定。</p>
 <div class="callout callout-note">
-  <p>模块只是把线路配置写入代理工具，播放仍然需要单独的播放器客户端。两者不要混淆。</p>
+  <p>模块只是把播放地址的代理规则写入工具，播放仍然需要单独的播放器客户端。两者不要混淆。</p>
 </div>
 `,
   },
