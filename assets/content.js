@@ -12,7 +12,7 @@ window.WIKI = {
     primaryLink: { label: "控制中心 ↗", url: "https://manage.kingemby.com" },
     links: [
       { label: "Telegram 交流群", url: "https://t.me/kingemby" },
-      { label: "求片机器人", url: "https://t.me/Es0007_bot" },
+      { label: "求片 Bot", url: "https://t.me/Es0007_bot" },
       { label: "控制中心", url: "https://manage.kingemby.com" },
     ],
   },
@@ -38,7 +38,7 @@ window.WIKI = {
     {
       group: "使用技巧",
       items: [
-        { id: "request", title: "求片机器人" },
+        { id: "request", title: "求片功能" },
         { id: "subtitle", title: "字幕" },
         { id: "network", title: "网络与卡顿" },
         { id: "devices", title: "多设备与播放记录" },
@@ -120,7 +120,7 @@ window.WIKI = {
   </a>
   <a class="card" href="#/request">
     <div class="card-title">片库没有想看的</div>
-    <div class="card-desc">把片名发给求片机器人，下载入库后自动出现在片库。</div>
+    <div class="card-desc">在 Bot 网页版或控制中心的「求片功能」提交片名，入库后出现在片库。</div>
   </a>
 </div>
 `,
@@ -581,10 +581,10 @@ Object.assign(window.WIKI.pages, {
 <h2 id="q-request">求片</h2>
 
 <h3 id="q-req">怎么求片库里没有的片子</h3>
-<p>在 Telegram 私聊 <a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a>，发片名或 TMDB / 豆瓣链接，选中条目后确认订阅即可。完整流程见「<a href="#/request">求片机器人</a>」。</p>
+<p>给 <a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a> 发 <code>/start</code> 呼出菜单，点开网页版后找到<strong>求片功能</strong>提交；也可以直接登录 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 的求片功能。完整步骤见「<a href="#/request">求片功能</a>」。</p>
 
 <h3 id="q-reqtime">求完多久能看</h3>
-<p>热门片几十分钟，冷门片可能几小时到一天；没有源就会一直停在搜索中。超过一天建议换版本重求。</p>
+<p>没有固定入库时间，能否找到取决于资源情况。提交后的状态以「<a href="#/request">求片功能</a>」页面显示为准，不要重复提交同一部片。</p>
 
 <h2 id="q-other">其他</h2>
 
@@ -606,7 +606,7 @@ Object.assign(window.WIKI.pages, {
   <tbody>
     <tr><td><strong>Telegram 交流群</strong><br><a href="https://t.me/kingemby" target="_blank" rel="noopener">t.me/kingemby</a></td><td>注册码、公告、续费、播放故障、求片。响应最快。</td></tr>
     <tr><td><strong>群内私信管理</strong><br><a href="https://t.me/kingemby" target="_blank" rel="noopener">t.me/kingemby</a></td><td>账号申诉、隐私与版权事务、不适合公开讨论的问题，在群内私信管理员处理。</td></tr>
-    <tr><td><strong>求片机器人</strong><br><a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a></td><td>求片与订阅进度。只处理片源请求，账号问题仍走上面两个渠道。</td></tr>
+    <tr><td><strong>求片功能</strong><br><a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a> / <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a></td><td>片源请求。Bot 里发 <code>/start</code> 呼出菜单进网页版，或直接登录控制中心，都能找到求片功能；账号问题仍走上面两个渠道。</td></tr>
   </tbody>
 </table>
 
@@ -635,87 +635,71 @@ Object.assign(window.WIKI.pages, {
   },
 });
 
-/* ── 求片机器人 ───────────────────────────────────── */
+/* ── 求片功能 ─────────────────────────────────────── */
 
 Object.assign(window.WIKI.pages, {
   request: {
-    title: "求片机器人",
-    desc: "片库里没有的片子，发给 @Es0007_bot，它会去找资源、下载并入库。",
+    title: "求片功能",
+    desc: "片库里没有的片子，通过 Bot 网页版或控制中心的「求片功能」提交。",
     body: `
-<h2 id="what">它能做什么</h2>
-<p><a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a> 是站点配套的 Telegram 求片助手：你告诉它想看什么，它去资源站找，找到后自动下载、整理、刮削，最后出现在片库里。</p>
-
+<h2 id="entrance">两个入口，同一个功能</h2>
+<p>片库里没有想看的片子，用「求片功能」提交即可。有两个入口，进的是同一份请求，选顺手的一个就行：</p>
 <table>
-  <thead><tr><th>可以做</th><th>做不到</th></tr></thead>
+  <thead><tr><th>入口</th><th>怎么进</th></tr></thead>
   <tbody>
-    <tr><td>按片名、年份或链接搜索电影 / 剧集 / 动漫 / 综艺</td><td>下载到你自己的手机、电脑或网盘（只入库到站点）</td></tr>
-    <tr><td>订阅后自动下载、刮削并出现在片库</td><td>指定某个版本（REMUX、某字幕组、国语配音）</td></tr>
-    <tr><td>推送进度与完成通知</td><td>求院线偷拍、付费台录制等违规内容</td></tr>
+    <tr><td><strong>Bot 网页版</strong><br><a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a></td><td>给机器人发 <code>/start</code> 呼出菜单，点菜单里的「打开网页版」，进入后找到<strong>求片功能</strong>。</td></tr>
+    <tr><td><strong>控制中心</strong><br><a href="https://manage.kingemby.com" target="_blank" rel="noopener">manage.kingemby.com</a></td><td>登录后在控制中心里找到<strong>求片功能</strong>，直接提交。</td></tr>
   </tbody>
 </table>
 
 <div class="callout callout-note">
-  <p>求片用的是站点自己的资源和带宽，不额外收费。能不能找到取决于资源站有没有源，<strong>不保证 100% 命中</strong>，也不保证 4K 或原盘。</p>
+  <p>两条路进的是同一个求片功能，不用两边各提交一次，重复请求只会增加处理负担。</p>
 </div>
 
-<h2 id="start">第一次使用</h2>
+<h2 id="bot">方式一：从 Bot 打开网页版</h2>
 <ol class="steps">
-  <li><b>打开机器人</b><span>在 Telegram 搜索 <code>@Es0007_bot</code>，点「开始 / START」。在群里也可以直接 @ 它，但私聊更清爽，通知也不会打扰别人。</span></li>
-  <li><b>把片名发过去</b><span>中文名、英文名都可以，带上年份更准：<code>沙丘 2021</code>、<code>Dune 2021</code>。剧集请注明季数。</span></li>
-  <li><b>在结果里选条目</b><span>机器人会列出候选（海报、年份、类型）。点正确的那一个——同名翻拍很多，别只看片名。</span></li>
-  <li><b>确认订阅</b><span>按提示选清晰度、季集范围，收到「已订阅 / 已加入队列」即可。之后不用守着，入库会推送通知。</span></li>
+  <li><b>打开机器人对话</b><span>在 Telegram 搜索 <code>@Es0007_bot</code>，进入与它的私聊。</span></li>
+  <li><b>发送 /start</b><span>在输入框发 <code>/start</code>，机器人会呼出菜单。之前已经点过 START 的，随时再发一次 <code>/start</code> 也能把菜单叫出来。</span></li>
+  <li><b>点击打开网页版</b><span>在菜单里点「打开网页版」（按钮文字以实际显示为准），跳转到网页界面。</span></li>
+  <li><b>找到求片功能并提交</b><span>在网页里找到<strong>求片功能</strong>，按页面提示填写片名等信息，提交即可。</span></li>
 </ol>
 
-<h2 id="better">让搜索结果更准</h2>
-<ul>
-  <li><strong>原名 + 年份</strong>最稳：<code>Interstellar 2014</code> 比「星际穿越」命中率高；</li>
-  <li><strong>剧集写清季集</strong>：<code>怒呛人生 S01</code>，只要某一集就写 <code>S01E03</code>；</li>
-  <li><strong>冷门片直接发链接</strong>：TMDB（<code>themoviedb.org/movie/…</code>）或豆瓣条目链接，机器人能直接识别条目；</li>
-  <li><strong>一次一部</strong>：连续刷十几条容易被当成刷屏，也更容易挑错版本。</li>
-</ul>
+<h2 id="panel">方式二：在控制中心直接求片</h2>
+<ol class="steps">
+  <li><b>登录控制中心</b><span>打开 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">manage.kingemby.com</a>，用站点账号登录。</span></li>
+  <li><b>找到求片功能</b><span>在控制中心里找到<strong>求片功能</strong>入口。</span></li>
+  <li><b>按页面提示提交</b><span>填写片名等信息并提交，之后以页面显示的状态为准。</span></li>
+</ol>
 
-<h2 id="after">订阅之后</h2>
-<table>
-  <thead><tr><th>阶段</th><th>你会看到</th></tr></thead>
-  <tbody>
-    <tr><td>搜索资源</td><td>提示已开始搜索；冷门片可能几分钟到几小时</td></tr>
-    <tr><td>下载 / 转存</td><td>进度可查；速度取决于源站与文件大小</td></tr>
-    <tr><td>入库刮削</td><td>下载完成后自动整理、刮削，片库下拉刷新即可看到</td></tr>
-    <tr><td>失败</td><td>提示无可用资源或下载失败，换一个版本或过几天再求</td></tr>
-  </tbody>
-</table>
-
-<h2 id="manage">管理订阅</h2>
-<p>机器人对话里通常有「我的订阅 / 任务」按钮或菜单，可以查看进度、取消还没开始的任务。已经下载完成的条目会留在片库，取消订阅不会删除已入库的文件。</p>
-
-<div class="callout callout-warn">
-  <p>求错版本时越早取消越好。已经开始下载的任务即使取消，也可能留下半成品，需要管理清理。</p>
+<div class="callout callout-tip">
+  <p>已经开着控制中心的，直接在里面求片最省事；手上只有 Telegram 的，用 Bot 菜单进网页版更方便。</p>
 </div>
 
-<h2 id="rules">几条约定</h2>
+<h2 id="tips">填写时注意</h2>
 <ul>
-  <li>只求自己会看的片，不要把机器人当成片库巡检工具；</li>
-  <li>不要求违规内容（院线偷拍、付费台录制、成人内容等），一律不受理；</li>
-  <li>不在群里刷屏催促，进度以机器人回复为准；</li>
-  <li>求片不额外收费，也不会延长账号有效期。</li>
+  <li><strong>片名尽量准确</strong>：带上年份能减少同名片的混淆，例如 <code>沙丘 2021</code>；</li>
+  <li><strong>剧集写清季数</strong>：只要某一季就注明，例如 <code>S01</code>；</li>
+  <li><strong>一次提一部</strong>：方便对照结果，也避免重复提交；</li>
+  <li><strong>先搜再求</strong>：提交前在片库里搜一下，可能片子已经在库里了。</li>
 </ul>
+
+<h2 id="after">提交之后</h2>
+<p>处理状态、能否找到资源，以你使用的求片功能页面显示为准；本站不承诺具体入库时间，也不保证一定能找到。求片使用站点资源，不额外收费，也不会延长账号有效期。</p>
+
+<div class="callout callout-warn">
+  <p>不要求院线偷拍、付费台录制等违规内容。账号、播放类问题请到 <a href="https://t.me/kingemby" target="_blank" rel="noopener">Telegram 交流群</a> 反馈，求片功能只处理片源请求。</p>
+</div>
 
 <h2 id="faq">常见问题</h2>
 
-<h3 id="q-noresponse">发了片名没反应</h3>
-<p>先确认是在和 <a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a> 私聊，而不是在群里对空气说话；再发一次 <code>/start</code> 唤醒。仍然没有回复，可能是机器人正在维护，到群里问一声。</p>
+<h3 id="q-nomenu">发了 /start 没弹出菜单</h3>
+<p>先确认是在和 <a href="https://t.me/Es0007_bot" target="_blank" rel="noopener">@Es0007_bot</a> 私聊，再发一次 <code>/start</code>。仍然没有菜单，可以先改用控制中心的求片功能，或到群里问一声。</p>
 
-<h3 id="q-notfound">搜不到想要的片</h3>
-<p>换英文原名、加年份、去掉副标题再试；冷门片直接发 TMDB / 豆瓣链接。资源站确实没有源的，机器人也变不出来。</p>
+<h3 id="q-nofunc">网页版或控制中心里找不到求片功能</h3>
+<p>确认登录的是本站账号、页面已刷新到最新；还看不到就到 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 反馈，说明你用的是哪个入口。</p>
 
-<h3 id="q-howlong">多久能在片库看到</h3>
-<p>热门片通常几十分钟；冷门片、原盘、老剧可能几小时到一天。超过一天没有动静，多半是没源，换个版本重求。</p>
-
-<h3 id="q-wrong">求错了版本怎么办</h3>
-<p>在「我的订阅 / 任务」里取消尚未开始的任务，再按正确条目重新求。已经入库的错误版本，请联系管理删除。</p>
-
-<h3 id="q-tv">能求剧集、动漫、综艺吗</h3>
-<p>可以。剧集注明季数；动漫注明语言或字幕组偏好会更准；综艺按「节目名 + 年份 + 期数」发。</p>
+<h3 id="q-repeat">两个入口都提交了一遍</h3>
+<p>不用重复提交，两边进的是同一个功能。留意页面上的状态，避免对同一部片反复发起请求。</p>
 `,
   },
 });
