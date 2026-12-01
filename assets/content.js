@@ -7,7 +7,7 @@ window.WIKI = {
   site: {
     name: "臻影",
     title: "帮助中心",
-    version: "2026.11",
+    version: "2026.12",
     home: "intro",
     primaryLink: { label: "控制中心 ↗", url: "https://manage.kingemby.com" },
     links: [
@@ -22,6 +22,7 @@ window.WIKI = {
       group: "开始使用",
       items: [
         { id: "intro", title: "认识臻影" },
+        { id: "plans", title: "付费方案" },
         { id: "register", title: "注册账号" },
         { id: "login", title: "登录与找回密码" },
         { id: "first-play", title: "第一次播放" },
@@ -65,50 +66,57 @@ window.WIKI = {
   <h1>你的私人影院，<br>从 <em>臻影</em> 开始。</h1>
   <p>臻影是由站点维护的私有影视媒体服务。片库、海报与简介由服务端统一整理，你只需要一个账号和一台设备，就能在手机、平板、电视或电脑上接着看。</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#/register">注册账号</a>
+    <a class="btn btn-primary" href="#/plans">查看付费方案</a>
+    <a class="btn" href="#/register">注册账号</a>
     <a class="btn" href="#/first-play">第一次播放</a>
-    <a class="btn" href="#/clients">选择客户端</a>
   </div>
   <div class="hero-meta">
     <span><b>控制中心</b> manage.kingemby.com</span>
     <span><b>交流群</b> t.me/kingemby</span>
-    <span><b>仅限授权用户</b></span>
+    <span><b>三种付费方案</b></span>
   </div>
 </div>
 
 <h2 id="what">它由三部分组成</h2>
+<p>站点运行在自托管的 <strong>YiYi Media</strong> 系统上，控制中心叫 <em>YiYi Control Center</em>，播放端兼容 Emby 协议。</p>
 <table>
   <thead><tr><th>入口</th><th>做什么</th></tr></thead>
   <tbody>
-    <tr><td><strong>控制中心</strong><br><span style="color:var(--muted)">manage.kingemby.com</span></td><td>注册、登录、查看账号与到期时间、获取服务器地址和客户端配置。所有账号相关的操作都在这里。</td></tr>
-    <tr><td><strong>播放器客户端</strong></td><td>真正用来看片的地方。臻影兼容 Emby 协议，手机、平板、电视、电脑上都有成熟客户端可选。</td></tr>
-    <tr><td><strong>帮助中心</strong><br><span style="color:var(--muted)">就是本页</span></td><td>注册、登录、配置客户端、排错。遇到问题先在这里搜关键词。</td></tr>
+    <tr><td><strong>控制中心</strong><br><span style="color:var(--muted)">manage.kingemby.com</span></td><td>注册登录、查看账号状态与到期时间、绑定 Telegram 与 Emby、获取播放地址、求片、续期码兑换。账号相关操作都在这里。</td></tr>
+    <tr><td><strong>播放器客户端</strong></td><td>真正用来看片的地方。兼容 Emby 协议，手机、平板、电视、电脑上都有成熟客户端可选。</td></tr>
+    <tr><td><strong>Telegram Bot</strong><br><span style="color:var(--muted)">@Es0007_bot</span></td><td>发 <code>/start</code> 呼出个人面板，可进网页版求片；登录时也能用来接收验证码或一键登录。</td></tr>
+    <tr><td><strong>帮助中心</strong><br><span style="color:var(--muted)">就是本页</span></td><td>付费方案、注册、配置客户端、排错。遇到问题先在这里搜关键词。</td></tr>
   </tbody>
 </table>
 
-<h2 id="features">你能得到什么</h2>
+<h2 id="features">系统能做什么</h2>
 <ul>
-  <li><strong>整理好的片库</strong>：电影、剧集、动漫自动分类，海报、评分、简介、演职员信息齐全。</li>
-  <li><strong>原盘级画质</strong>：支持 4K、HDR / 杜比视界与多声道音轨，按你的带宽自动或手动选择码率。</li>
-  <li><strong>跨设备续播</strong>：在客厅电视看到一半，回卧室用平板接着看，进度自动同步。</li>
-  <li><strong>字幕友好</strong>：内封字幕、外挂字幕、客户端在线字幕搜索都能用。</li>
+  <li><strong>整理好的片库</strong>：媒体管理、刮削与整理由服务端统一完成，海报、简介、剧集与演职员信息齐全。</li>
+  <li><strong>多种播放线路</strong>：站点直连 302、个人转存播放与节点分流，可按网络情况选择；Pro 直连线路见「<a href="#/plans">付费方案</a>」。</li>
+  <li><strong>跨设备续播</strong>：观看历史、收藏与播放进度记录在服务端，换设备接着看。</li>
+  <li><strong>求片与字幕</strong>：求片订阅会进入后台审核并联动寻源入库；字幕中心支持在线字幕源与翻译。</li>
+  <li><strong>账号与安全</strong>：注册码、邀请与续期码、到期提醒与宽限期、Telegram 绑定、二次验证与登录审批。</li>
 </ul>
 
 <h2 id="before">开始之前</h2>
 <div class="callout callout-note">
-  <p>臻影是<strong>邀请制</strong>服务，需要注册码才能创建账号；注册码在 Telegram 交流群内发放。没有账号时，客户端连上也看不到任何内容。</p>
+  <p>臻影是<strong>付费、仅限授权用户</strong>的服务，需先选「<a href="#/plans">付费方案</a>」并取得注册码才能创建账号；注册码与邀请码在 Telegram 交流群内发放。没有账号时，客户端连上也看不到任何内容。</p>
 </div>
 <ul>
-  <li>一个 <strong>Telegram 账号</strong>（注册时要填 Telegram 数字 ID）。</li>
-  <li>一个<strong>注册码</strong>（群内获取，有有效期，以群公告为准）。</li>
+  <li>一个 <strong>Telegram 账号</strong>（用于绑定、验证与 Bot 面板）。</li>
+  <li>一个<strong>注册码</strong>（群内获取，有有效期与使用次数限制）。</li>
   <li>一台要观看的设备，以及建议 20 Mbps 以上的网络。</li>
 </ul>
 
 <h2 id="next">接下来</h2>
 <div class="cards">
+  <a class="card" href="#/plans">
+    <div class="card-title">先看付费方案</div>
+    <div class="card-desc">三种方案：68 元观看保号、6 元月付含 Pro 直连线路、白名单套餐。</div>
+  </a>
   <a class="card" href="#/register">
     <div class="card-title">还没有账号</div>
-    <div class="card-desc">准备好 Telegram 数字 ID 和注册码，三分钟完成注册。</div>
+    <div class="card-desc">准备好 Telegram 与注册码，按页面提示完成注册。</div>
   </a>
   <a class="card" href="#/login">
     <div class="card-title">已有账号</div>
@@ -128,14 +136,14 @@ window.WIKI = {
 
     register: {
       title: "注册账号",
-      desc: "需要 Telegram 数字 ID 与注册码。邮箱注册通道已经关闭。",
+      desc: "通过注册码创建账号，并绑定 Telegram 用于验证与找回。",
       body: `
 <h2 id="prepare">准备两样东西</h2>
 <table>
   <thead><tr><th>材料</th><th>怎么获取</th></tr></thead>
   <tbody>
     <tr><td><strong>Telegram 数字 ID</strong></td><td>在 Telegram 里找 <code>@userinfobot</code>，发送任意消息，它会回复一串<strong>纯数字</strong>（例如 <code>123456789</code>）。注意不是 <code>@你的用户名</code>。</td></tr>
-    <tr><td><strong>注册码</strong></td><td>在交流群 <a href="https://t.me/kingemby" target="_blank" rel="noopener">t.me/kingemby</a> 获取或按公告自助领取。注册码有有效期和使用次数限制，过期请重新获取。</td></tr>
+    <tr><td><strong>注册码</strong></td><td>按「<a href="#/plans">付费方案</a>」开通后，在交流群 <a href="https://t.me/kingemby" target="_blank" rel="noopener">t.me/kingemby</a> 获取或按公告自助领取。注册码由后台「注册码管理」发放，有有效期和使用次数限制。</td></tr>
   </tbody>
 </table>
 
@@ -147,7 +155,7 @@ window.WIKI = {
 </ol>
 
 <div class="callout callout-note">
-  <p><strong>邮箱注册已关闭。</strong>页面上若出现「邮箱注册已关闭，请使用其他方式注册」，说明当前只能走 Telegram ID + 注册码的方式。</p>
+  <p>注册方式由控制中心<strong>当前开放的注册设置</strong>决定，页面上会出现哪些字段就填哪些；注册码是必需的。Telegram 绑定用于验证码、一键登录与后续找回，建议注册后立刻完成。</p>
 </div>
 
 <h2 id="errors">常见报错</h2>
@@ -159,6 +167,7 @@ window.WIKI = {
     <tr><td>Telegram ID 格式不正确</td><td>只填数字，不要带 @、链接或空格。</td></tr>
     <tr><td>账号名已存在</td><td>换一个账号名。支持字母、数字与下划线，长度以页面提示为准。</td></tr>
     <tr><td>两次密码不一致</td><td>确认密码需与登录密码完全一致，注意输入法全角/半角。</td></tr>
+    <tr><td>提示账号已禁用 / 已过期</td><td>系统支持用注册码恢复已禁用或已过期的账号，按登录页提示操作；不行就到群里找管理。</td></tr>
   </tbody>
 </table>
 
@@ -169,14 +178,14 @@ window.WIKI = {
 
     login: {
       title: "登录与找回密码",
-      desc: "控制中心支持账号密码与 Telegram 两种登录方式。",
+      desc: "支持账号密码、Telegram 一键登录与验证码，另有二次验证与登录审批。",
       body: `
 <h2 id="ways">两种登录方式</h2>
 <h3>账号密码登录</h3>
 <p>在 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">manage.kingemby.com</a> 输入注册时设置的账号名与密码。账号名不是邮箱，也不是 Telegram 昵称。</p>
 
 <h3>Telegram 登录</h3>
-<p>登录框上方的「Telegram」标签页会调起 Telegram 授权。适合不想记密码、或已在客户端登录过的设备。授权使用的是你的 Telegram 身份，仍需账号本身有效。</p>
+<p>登录框上方的「Telegram」标签页会调起 <strong>Telegram Login Widget</strong> 一键登录；也可以用 Bot 下发的 <strong>OTP 验证码</strong>完成验证。两种方式都依赖已绑定的 Telegram 账号，且账号本身必须有效。</p>
 
 <div class="callout callout-tip">
   <p>播放器客户端里登录的是<strong>同一套账号密码</strong>，不是 Telegram 授权。客户端通常只支持用户名 + 密码。</p>
@@ -200,7 +209,10 @@ window.WIKI = {
 </ol>
 
 <h2 id="security-tip">登录后的第一件事</h2>
-<p>控制中心里能看到账号的到期时间、会员等级与可用线路。建议先确认到期时间，再把播放地址保存下来，避免每次添加客户端都要重新查。</p>
+<p>控制中心里能看到账号状态、到期时间与可用播放线路。建议先确认到期时间，再把播放地址保存下来，避免每次添加客户端都要重新查。</p>
+
+<h2 id="mfa">二次验证与登录审批</h2>
+<p>站点支持为账号开启 <strong>MFA / 二次验证</strong>，后台也会对新设备或异常登录做<strong>登录审批</strong>与安全事件记录。开启后请务必保存好一次性恢复码；手机丢失时凭恢复码或找管理重置，否则可能无法登录。</p>
 `,
     },
   },
@@ -242,7 +254,7 @@ Object.assign(window.WIKI.pages, {
 
   clients: {
     title: "客户端怎么选",
-    desc: "臻影兼容 Emby 协议，主流平台的成熟播放器都能用。",
+    desc: "兼容 Emby 协议；站点对客户端做访问管控，请先确认在允许范围内。",
     body: `
 <h2 id="table">按平台推荐</h2>
 <table>
@@ -261,7 +273,7 @@ Object.assign(window.WIKI.pages, {
 <ul>
   <li><strong>能不能直连</strong>：原盘、4K、HDR 片源只有直连才能保证画质；</li>
   <li><strong>字幕是否好用</strong>：内封字幕识别、外挂字幕加载、在线搜索；</li>
-  <li><strong>是否在白名单内</strong>：站点按客户端标识做白名单管理，极小众或改包的客户端可能被拒绝，报错通常是「客户端不受支持」。</li>
+  <li><strong>是否通过访问管控</strong>：后台「访问管控」按客户端标识做黑/白名单与请求频次限制，极小众或改包的客户端可能被拒绝，报错通常是「客户端不受支持」。需要放行时见「<a href="#/plans">白名单套餐</a>」。</li>
 </ul>
 
 <h2 id="avoid">不太建议的选择</h2>
@@ -359,6 +371,17 @@ Object.assign(window.WIKI.pages, {
 <h2 id="audio">音轨选择</h2>
 <p>客户端里可以切换音轨。设备只有立体声时选 AAC / 立体声轨，避免选了 TrueHD / DTS-HD 却听不到声音；有回音壁或功放时再选原声音轨并开启直通。</p>
 
+<h2 id="routes">播放线路</h2>
+<p>控制中心会按账号权限下发可用线路。常见的两类：</p>
+<table>
+  <thead><tr><th>线路</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td><strong>常规线路</strong></td><td>经由站点的网盘 302 / 节点分流播放，兼容性最好，晚高峰可能受出口拥塞影响。</td></tr>
+    <tr><td><strong>Pro 直连线路</strong></td><td>面向月付方案的直连通道，链路更短、适合高码率与 4K 原盘。是否可用取决于账号方案，详见「<a href="#/plans">付费方案</a>」。</td></tr>
+  </tbody>
+</table>
+<p>账号设有播放流量配额，控制中心可查看用量。切换线路后如果仍卡，先按「<a href="#/network">网络与卡顿</a>」排查本地网络。</p>
+
 <div class="callout callout-tip">
   <p>卡顿先别急着换客户端：把码率从「原画」降到 20 Mbps 试一分钟，如果立刻流畅，就是带宽问题，不是片源或账号问题。</p>
 </div>
@@ -373,6 +396,9 @@ Object.assign(window.WIKI.pages, {
     title: "字幕",
     desc: "内封、外挂、在线搜索，以及乱码和不同步的处理。",
     body: `
+<h2 id="center">字幕中心</h2>
+<p>后台「字幕中心」统一处理字幕：可接在线字幕源，也支持翻译生成双语字幕。客户端里看到的字幕轨道可能来自内封、外挂或字幕中心下发，切换方式都一样。</p>
+
 <h2 id="types">三种字幕来源</h2>
 <table>
   <thead><tr><th>类型</th><th>说明</th></tr></thead>
@@ -446,7 +472,7 @@ Object.assign(window.WIKI.pages, {
     desc: "一个账号多端登录，进度自动同步；同时播放数取决于账号权限。",
     body: `
 <h2 id="multi">多设备登录</h2>
-<p>同一个账号可以在手机、平板、电视、电脑上分别登录，片库与观看记录共用。控制中心会列出已绑定的 Apple TV 设备，发现陌生设备时可以解除绑定，并立即修改密码。</p>
+<p>同一个账号可以在手机、平板、电视、电脑上分别登录，片库、收藏与观看记录共用。控制中心会记录 <strong>Emby 绑定</strong>与已配对的 <strong>Apple TV</strong> 设备（通过配对码绑定）；发现陌生设备时可以解除绑定，并立即修改密码。</p>
 
 <div class="callout callout-note">
   <p>可同时播放的设备数量由账号权限决定，超出时后开始的播放会被拒绝。需要更多并发，按群公告申请升级。</p>
@@ -491,11 +517,15 @@ Object.assign(window.WIKI.pages, {
 <p>注册时填写的 Telegram 数字 ID 用于找回账号与接收通知。更换 Telegram 账号后，请到 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 联系管理更新，否则可能无法通过验证。</p>
 
 <h2 id="expiry">到期与续费</h2>
-<p>控制中心会显示账号到期时间，建议提前处理，避免播放中途被断开。续费方式与规则以群公告为准，不要向私聊索要「内部折扣」的人付款。</p>
+<p>控制中心会显示账号到期时间。系统设有<strong>到期提醒、宽限期与自动续期规则</strong>，具体期限以控制中心与群公告为准；到期后账号会被停用，播放记录与收藏通常保留。</p>
+<p>续费使用后台发放的<strong>续期码 / 兑换码</strong>，在控制中心兑换即可。续期码请从群公告指定渠道获取，不要向私聊索要「内部折扣」的人付款，也不要把兑换码发到群里。方案切换与价格见「<a href="#/plans">付费方案</a>」。</p>
 
 <div class="callout callout-warn">
   <p>管理不会私聊索要密码、验证码，也不会要求远程控制你的设备。遇到此类消息，直接在群里核实。</p>
 </div>
+
+<h2 id="approval">登录审批与安全审计</h2>
+<p>后台会记录登录、播放与安全事件，对异常登录做审批与拦截。若收到陌生的验证码或登录确认，不要点确认，先改密码并到群里核实。</p>
 
 <h2 id="abnormal">发现异常</h2>
 <ul>
@@ -522,12 +552,12 @@ Object.assign(window.WIKI.pages, {
   <li>把账号密码发给他人、在群内公开，或挂到合租平台；</li>
   <li>公开传播播放地址、直链或账号配置；</li>
   <li>用脚本批量抓取、高频请求接口，给服务端造成额外压力；</li>
-  <li>使用改包客户端或伪造标识绕过限制；</li>
+  <li>使用改包客户端或伪造标识绕过访问管控；</li>
   <li>将内容用于公开放映、二次分发或商业用途。</li>
 </ul>
 
 <h2 id="penalty">违规处理</h2>
-<p>上述行为可能导致账号被限速或暂停；处理方式、申诉渠道与生效范围以群公告和管理通知为准。</p>
+<p>站点有请求频次限制、滥用拦截与安全封禁；上述行为可能导致客户端被拒绝访问、账号被限速或暂停。处理方式、申诉渠道与生效范围以群公告和管理通知为准。</p>
 
 <h2 id="copyright">关于内容</h2>
 <p>片库内容仅用于授权用户私人观看，请勿下载后另行传播。权利方有异议可在「<a href="#/contact">联系与反馈</a>」中说明。</p>
@@ -549,11 +579,11 @@ Object.assign(window.WIKI.pages, {
 <h3 id="q-tgid">不知道自己的 Telegram 数字 ID</h3>
 <p>在 Telegram 搜索 <code>@userinfobot</code>，点开始，它会直接回复一串数字。那不是手机号，也不是用户名。</p>
 
-<h3 id="q-forgot">忘记密码，邮箱也收不到验证码</h3>
-<p>邮箱注册通道已关闭，验证一般走 Telegram。收不到时到群里找管理，提供账号名与 Telegram 数字 ID，不要公开发送密码。</p>
+<h3 id="q-forgot">忘记密码，收不到验证码</h3>
+<p>验证一般走已绑定的 Telegram。收不到时先确认 Telegram 是否还绑在原账号上，再到群里找管理，提供账号名与 Telegram 数字 ID，不要公开发送密码或验证码。</p>
 
 <h3 id="q-expire">账号到期了怎么办</h3>
-<p>在控制中心查看到期时间，按群公告的续费方式操作。到期后账号会被停用，续费后自动恢复，播放记录通常保留。</p>
+<p>在控制中心查看到期时间，用群公告渠道取得的<strong>续期码 / 兑换码</strong>在控制中心兑换。系统设有到期提醒与宽限期，到期后账号会被停用，续费后恢复，播放记录与收藏通常保留。</p>
 
 <h2 id="q-play">播放与客户端</h2>
 
@@ -567,7 +597,7 @@ Object.assign(window.WIKI.pages, {
 <p>把码率降到 20 Mbps 试 30 秒。流畅了就是带宽问题；仍转圈就换设备或换网络，排除客户端解码问题。排查顺序见「<a href="#/network">网络与卡顿</a>」。</p>
 
 <h3 id="q-client">提示客户端不受支持</h3>
-<p>站点对客户端标识做白名单管理。改用推荐列表里的客户端（SenPlayer、Infuse、Yamby、Emby 官方），不要用改包版或来路不明的聚合 App。</p>
+<p>站点「访问管控」按客户端标识做黑/白名单与频次限制。改用推荐列表里的客户端（SenPlayer、Infuse、Yamby、Emby 官方），不要用改包版或来路不明的聚合 App；确需放行见「<a href="#/plans">白名单套餐</a>」。</p>
 
 <h3 id="q-subtitle">字幕乱码 / 不同步</h3>
 <p>乱码改编码为 GBK 或 Auto；不同步用字幕偏移按 0.5 秒微调。详见「<a href="#/subtitle">字幕</a>」。</p>
@@ -586,6 +616,20 @@ Object.assign(window.WIKI.pages, {
 <h3 id="q-reqtime">求完多久能看</h3>
 <p>没有固定入库时间，能否找到取决于资源情况。提交后的状态以「<a href="#/request">求片功能</a>」页面显示为准，不要重复提交同一部片。</p>
 
+<h2 id="q-plan">付费方案</h2>
+
+<h3 id="q-plans">有哪几种方案，怎么选</h3>
+<p>目前三种：<strong>68 元观看保号</strong>、<strong>6 元月付（含 Pro 直连线路）</strong>、<strong>白名单套餐</strong>。对比与选择建议见「<a href="#/plans">付费方案</a>」，具体权益与开通方式以群公告、控制中心显示为准。</p>
+
+<h3 id="q-pro">Pro 直连线路是什么</h3>
+<p>链路更短的播放通道，适合 4K、高码率原盘与网络条件较好的设备。属于月付方案权益，账号下发的可用线路以控制中心为准。</p>
+
+<h3 id="q-allowlist">白名单套餐解决什么问题</h3>
+<p>用于需要放行特定客户端标识的场景。站点默认按黑/白名单与频次做访问管控，被拒绝时会提示「客户端不受支持」；白名单套餐的适用范围与价格见群公告。</p>
+
+<h3 id="q-switch">能换方案吗</h3>
+<p>可以咨询群管理，按公告规则处理；已发放的注册码、续期码与到期时间以控制中心记录为准。</p>
+
 <h2 id="q-other">其他</h2>
 
 <h3 id="q-slow">为什么同一部片别人不卡，我卡</h3>
@@ -598,7 +642,7 @@ Object.assign(window.WIKI.pages, {
 
   contact: {
     title: "联系与反馈",
-    desc: "群里问使用问题，邮箱处理账号与版权事务。",
+    desc: "使用、账号与版权事务都在群里找管理，求片走专用功能。",
     body: `
 <h2 id="channels">两个渠道</h2>
 <table>
@@ -684,7 +728,7 @@ Object.assign(window.WIKI.pages, {
 </ul>
 
 <h2 id="after">提交之后</h2>
-<p>处理状态、能否找到资源，以你使用的求片功能页面显示为准；本站不承诺具体入库时间，也不保证一定能找到。求片使用站点资源，不额外收费，也不会延长账号有效期。</p>
+<p>提交后请求会进入后台的<strong>求片订阅</strong>列表，由管理审核并联动寻源入库。处理状态、能否找到资源，以你使用的求片功能页面显示为准；本站不承诺具体入库时间，也不保证一定能找到。求片使用站点资源，不额外收费，也不会延长账号有效期。</p>
 
 <div class="callout callout-warn">
   <p>不要求院线偷拍、付费台录制等违规内容。账号、播放类问题请到 <a href="https://t.me/kingemby" target="_blank" rel="noopener">Telegram 交流群</a> 反馈，求片功能只处理片源请求。</p>
@@ -700,6 +744,87 @@ Object.assign(window.WIKI.pages, {
 
 <h3 id="q-repeat">两个入口都提交了一遍</h3>
 <p>不用重复提交，两边进的是同一个功能。留意页面上的状态，避免对同一部片反复发起请求。</p>
+`,
+  },
+});
+
+/* ── 付费方案 ─────────────────────────────────────── */
+
+Object.assign(window.WIKI.pages, {
+  plans: {
+    title: "付费方案",
+    desc: "目前三种：68 元观看保号、6 元月付（含 Pro 直连线路）、白名单套餐。",
+    body: `
+<h2 id="overview">三种方案</h2>
+<p>站点是付费、仅限授权用户的服务。开通后取得注册码创建账号，之后按方案续费。三种方案如下：</p>
+<table>
+  <thead><tr><th>方案</th><th>价格</th><th>适合谁</th></tr></thead>
+  <tbody>
+    <tr><td><strong>观看保号</strong></td><td><strong>68 元</strong></td><td>想一次开通、长期保留账号并正常观看的用户。</td></tr>
+    <tr><td><strong>月付 Pro</strong></td><td><strong>6 元 / 月</strong></td><td>按月使用，并且需要 <strong>Pro 直连线路</strong>看高码率、4K 原盘的用户。</td></tr>
+    <tr><td><strong>白名单套餐</strong></td><td>见群公告</td><td>使用特定客户端、需要放行客户端标识的用户。</td></tr>
+  </tbody>
+</table>
+
+<div class="callout callout-note">
+  <p>上表是方案与公开价格的速览。<strong>费用对应的周期、具体权益、开通与续费方式、白名单套餐价格</strong>，一律以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">Telegram 群公告</a> 和 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 实际显示为准。</p>
+</div>
+
+<h2 id="keep">方案一：68 元观看保号</h2>
+<p>一次开通，获得观看资格并保留账号。适合不想每月操心、希望账号长期有效的用户。开播设备、可用线路与账号到期时间都可以在控制中心查看。</p>
+<ul>
+  <li>需要在控制中心确认自己的到期时间，别等到播放中断才想起来处理；</li>
+  <li>系统设有到期提醒与宽限期，具体期限以控制中心与群公告为准；</li>
+  <li>账号只供本人使用，共享、转借会触发风控。</li>
+</ul>
+
+<h2 id="monthly">方案二：6 元月付（含 Pro 直连线路）</h2>
+<p>按月付费，包含 <strong>Pro 直连线路</strong>。链路更短，适合 4K、高码率原盘，以及对晚高峰卡顿比较敏感的用户。</p>
+<table>
+  <thead><tr><th>项目</th><th>说明</th></tr></thead>
+  <tbody>
+    <tr><td>价格</td><td>6 元 / 月</td></tr>
+    <tr><td>线路</td><td>包含 Pro 直连线路；账号可用线路以控制中心下发为准</td></tr>
+    <tr><td>续费</td><td>用后台发放的续期码 / 兑换码在控制中心兑换</td></tr>
+  </tbody>
+</table>
+<div class="callout callout-tip">
+  <p>换了线路还是卡？先看「<a href="#/network">网络与卡顿</a>」：本地带宽、Wi-Fi 与设备解码往往比线路影响更大。</p>
+</div>
+
+<h2 id="allowlist">方案三：白名单套餐</h2>
+<p>站点通过后台「访问管控」对客户端标识做黑/白名单与请求频次限制，被拦截时客户端通常提示「客户端不受支持」。白名单套餐面向<strong>确实需要放行特定客户端</strong>的用户。</p>
+<ul>
+  <li>先用「<a href="#/clients">客户端怎么选</a>」里的推荐客户端试一次，多数情况不需要白名单；</li>
+  <li>确需放行时，在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 说明你要用的客户端名称与版本；</li>
+  <li>套餐价格、可放行的客户端范围与生效方式以群公告为准。</li>
+</ul>
+<div class="callout callout-warn">
+  <p>改包客户端、伪造标识、脚本批量请求属于规避访问管控的行为，即使有白名单也不允许，见「<a href="#/rules">使用规范</a>」。</p>
+</div>
+
+<h2 id="how">怎么开通与续费</h2>
+<ol class="steps">
+  <li><b>确认方案</b><span>在本页对比三种方案，拿不准就在 <a href="https://t.me/kingemby" target="_blank" rel="noopener">交流群</a> 问一句。</span></li>
+  <li><b>按群公告完成开通</b><span>取得注册码 / 邀请码；价格与付款方式以群公告为准，不要向私聊索要「内部折扣」的人付款。</span></li>
+  <li><b>注册并绑定</b><span>在 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 用注册码注册，绑定 Telegram，见「<a href="#/register">注册账号</a>」。</span></li>
+  <li><b>配置客户端</b><span>按「<a href="#/first-play">第一次播放</a>」添加服务器，确认账号下发的线路与到期时间。</span></li>
+  <li><b>续费</b><span>用续期码 / 兑换码在控制中心兑换，见「<a href="#/account">账号安全</a>」里的到期与续费。</span></li>
+</ol>
+
+<h2 id="faq">常见问题</h2>
+
+<h3 id="q-which">选哪个方案</h3>
+<p>长期用、不想每月续 → 68 元观看保号；按月用、需要更短的直连链路看 4K → 6 元月付；客户端被访问管控拦截 → 先换推荐客户端，仍不行再问白名单套餐。</p>
+
+<h3 id="q-both">68 元和月付能同时买吗</h3>
+<p>方案叠加、升级与切换规则以群公告为准，需要调整请直接问群管理，不要自行重复付款。</p>
+
+<h3 id="q-price">价格会变吗</h3>
+<p>价格、周期与权益可能随服务调整，本页只作速览。以 <a href="https://t.me/kingemby" target="_blank" rel="noopener">群公告</a> 与 <a href="https://manage.kingemby.com" target="_blank" rel="noopener">控制中心</a> 显示为准。</p>
+
+<h3 id="q-refund">到期后播放记录还在吗</h3>
+<p>到期会停用账号，但观看历史、收藏与进度通常保留；续费恢复后继续可用。具体保留范围以控制中心为准。</p>
 `,
   },
 });
