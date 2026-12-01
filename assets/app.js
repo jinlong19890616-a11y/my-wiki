@@ -1,6 +1,6 @@
-/* 臻影 · 帮助中心 —— 路由、目录面板、搜索、主题
+/* 臻影 · 帮助中心 —— 路由、左侧目录、搜索、主题
  * 站点名 / 外链 / 首页等统一从 content.js 的 WIKI.site 读取
- * 设计：纸感编辑式，首页为封面 + 分组索引，内页为单栏阅读 */
+ * 设计：墨黑 + 香槟金；左侧常驻目录，窄屏为抽屉；默认深色 */
 (function () {
   "use strict";
 
@@ -14,6 +14,7 @@
     });
   }
   function pad(n) { return ("0" + n).slice(-2); }
+  function isNarrow() { return window.innerWidth <= 980; }
 
   var HOME = (W.site && W.site.home && W.pages[W.site.home])
     ? W.site.home
@@ -59,6 +60,9 @@
       }).join("");
     }
 
+    var sv = $("#sideVersion");
+    if (sv) sv.textContent = "DOCUMENTATION · " + (s.version || "");
+
     var foot = $("#siteFooter");
     if (foot) {
       foot.innerHTML =
@@ -72,17 +76,17 @@
     }
   }
 
-  /* ── 主题（默认暖白纸色） ──────────────────────────── */
+  /* ── 主题（默认墨黑） ──────────────────────────────── */
   var root = document.documentElement;
   var storageKey = "zhenying-wiki-theme";
 
   function currentTheme() {
-    return localStorage.getItem(storageKey) === "dark" ? "dark" : "light";
+    return localStorage.getItem(storageKey) === "light" ? "light" : "dark";
   }
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
     var meta = $('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", t === "dark" ? "#141817" : "#f7f4ed");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#0b0c0d" : "#f4f2ed");
   }
   function updateThemeIcon(t) {
     var btn = $("#themeBtn");
@@ -102,7 +106,7 @@
     });
   }
 
-  /* ── 目录面板 ─────────────────────────────────────── */
+  /* ── 左侧目录 ─────────────────────────────────────── */
   function renderNav() {
     var nav = $("#nav");
     if (!nav) return;
@@ -128,7 +132,7 @@
   var overlay = $("#overlay");
 
   function openDir() {
-    if (!dirPanel) return;
+    if (!dirPanel || !isNarrow()) return;
     dirPanel.classList.add("open");
     dirPanel.setAttribute("aria-hidden", "false");
     if (overlay) overlay.classList.add("show");
@@ -137,7 +141,7 @@
   function closeDir() {
     if (!dirPanel) return;
     dirPanel.classList.remove("open");
-    dirPanel.setAttribute("aria-hidden", "true");
+    dirPanel.setAttribute("aria-hidden", isNarrow() ? "true" : "false");
     if (overlay) overlay.classList.remove("show");
     document.body.style.overflow = "";
   }
@@ -151,7 +155,7 @@
     if (e.target.closest(".nav-link")) closeDir();
   });
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 860) closeDir();
+    if (!isNarrow()) closeDir();
   });
 
   /* ── 首页「按主题浏览」索引 ────────────────────────── */
@@ -178,6 +182,11 @@
     var siteName = (W.site.name || "") + " · " + (W.site.title || "");
     document.title = id === HOME ? siteName : page.title + " · " + (W.site.name || "");
     document.body.setAttribute("data-page", id === HOME ? "home" : "doc");
+
+    var crumb = $("#topCrumb");
+    if (crumb) {
+      crumb.innerHTML = '<b>' + esc(meta.group || "文档") + '</b><span class="crumb-sep">/</span>' + esc(page.title);
+    }
 
     var idx = flat.findIndex(function (x) { return x.id === id; });
     var prev = idx > 0 ? flat[idx - 1] : null;
@@ -229,7 +238,7 @@
     closeDir();
   }
 
-  /* ── 本页章节（横排胶囊，替代常驻右侧目录） ───────── */
+  /* ── 本页章节（横排胶囊） ─────────────────────────── */
   var spy = null;
   function buildChapters(id) {
     var bar = $("#chapterBar");
@@ -246,7 +255,7 @@
       a.addEventListener("click", function () {
         var el = document.getElementById(a.getAttribute("data-target"));
         if (!el) return;
-        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
         history.replaceState(null, "", "#/" + id + "~" + a.getAttribute("data-target"));
         $$("#chapterBar a").forEach(function (x) { x.classList.remove("active"); });
         a.classList.add("active");
@@ -282,7 +291,7 @@
       var el = document.getElementById(anchor);
       if (el) {
         setTimeout(function () {
-          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: "smooth" });
+          window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: "smooth" });
         }, 60);
       }
     }
@@ -382,20 +391,19 @@
     });
   }
   initSearch($("#searchInput"), $("#searchResults"));
-  initSearch($("#mSearchInput"), $("#mSearchResults"));
 
   document.addEventListener("keydown", function (e) {
     var tag = (document.activeElement && document.activeElement.tagName) || "";
     var typing = tag === "INPUT" || tag === "TEXTAREA";
-    var narrow = window.innerWidth <= 860;
+    var narrow = isNarrow();
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      var input = narrow ? $("#mSearchInput") : $("#searchInput");
+      var input = $("#searchInput");
       if (narrow) openDir();
       if (input) setTimeout(function () { input.focus(); input.select(); }, narrow ? 260 : 0);
     } else if (e.key === "/" && !typing) {
       e.preventDefault();
-      var i2 = narrow ? $("#mSearchInput") : $("#searchInput");
+      var i2 = $("#searchInput");
       if (narrow) openDir();
       if (i2) setTimeout(function () { i2.focus(); }, narrow ? 260 : 0);
     } else if (e.key === "Escape") {
@@ -437,5 +445,6 @@
   renderNav();
   applyTheme(currentTheme());
   updateThemeIcon(currentTheme());
+  closeDir();
   route();
 })();

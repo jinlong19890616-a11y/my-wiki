@@ -77,8 +77,7 @@ window.WIKI = {
   </div>
 </div>
 
-<h2 id="what">它由三部分组成</h2>
-<p>站点运行在自托管的 <strong>YiYi Media</strong> 系统上，控制中心叫 <em>YiYi Control Center</em>，播放端兼容 Emby 协议。</p>
+<h2 id="what">四个常用入口</h2>
 <table>
   <thead><tr><th>入口</th><th>做什么</th></tr></thead>
   <tbody>
